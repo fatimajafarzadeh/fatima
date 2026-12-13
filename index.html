@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropertyAZ.ai — Baku Real Estate Marketplace & AI Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card-shadow {
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+    }
+    .card-hover:hover {
+      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08), 0 6px 10px -4px rgba(15, 23, 42, 0.04);
+      transform: translateY(-2px);
+    }
+    .transition-smooth {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800">
+
+  <!-- Mobile Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 z-20 bg-slate-900/40 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <!-- Left Sidebar Navigation -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white border-r border-slate-200/90 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out">
+    <!-- Brand -->
+    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100 shrink-0">
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left">
+        <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-xs">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-slate-900 text-base tracking-tight">PropertyAZ<span class="text-emerald-600">.ai</span></span>
+          <span id="brand-sub" class="block text-[10px] font-medium text-slate-400 leading-none">Baku PropTech & AI</span>
+        </div>
+      </button>
+      <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Sections -->
+    <nav id="sidebar-nav" class="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
+      <!-- Rendered dynamically by JS for instant EN/RU switching -->
+    </nav>
+
+    <!-- Bottom Compare & Status -->
+    <div class="p-3 mx-3 mb-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+      <button onclick="openCompareModal()" class="w-full flex items-center justify-between text-xs font-semibold text-slate-800 hover:text-emerald-700">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="columns-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span id="lbl-compare-btn">Compare Properties</span>
+        </span>
+        <span id="compare-count-badge" class="px-1.5 py-0.5 bg-slate-900 text-white rounded-full text-[10px] font-bold">2</span>
+      </button>
+      <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-200/60">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>ML v3.1 Live</span>
+        </span>
+        <span id="lbl-verified-pill" class="text-emerald-700 font-medium">14,820 Verified</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+    <!-- Top Header Bar -->
+    <header class="h-16 bg-white border-b border-slate-200/90 px-4 sm:px-6 flex items-center justify-between shrink-0 gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 shrink-0">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="page-title" class="font-display font-bold text-base sm:text-lg text-slate-900 truncate">Baku Real Estate Marketplace</h1>
+            <span id="screen-pill" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+              Home
+            </span>
+          </div>
+          <p id="page-subtitle" class="text-xs text-slate-500 hidden sm:block truncate">Buy, rent, and value residential & commercial real estate powered by AI</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Language Switcher (EN/RU), Currency (AZN/USD), Favorites, AI Agent -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Switcher -->
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/80 text-xs font-semibold" title="Switch Language / Сменить язык">
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition-all">
+            EN
+          </button>
+          <button id="btn-lang-ru" onclick="setLanguage('ru')" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all">
+            RU
+          </button>
+        </div>
+
+        <!-- Currency Switcher -->
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/80 text-xs font-semibold">
+          <button id="btn-azn" onclick="setCurrency('AZN')" class="px-2 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition-all">
+            AZN (₼)
+          </button>
+          <button id="btn-usd" onclick="setCurrency('USD')" class="px-2 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all">
+            USD ($)
+          </button>
+        </div>
+
+        <!-- Quick Favorites Shortcut -->
+        <button onclick="navigateTo('dashboard'); state.dashboardTab='favorites'; renderCurrentScreen()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+          <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500 fill-rose-500"></i>
+          <span id="header-fav-count">2</span>
+        </button>
+
+        <!-- AI Agent Trigger -->
+        <button onclick="toggleAiDrawer(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors">
+          <i data-lucide="bot" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span id="lbl-ai-agent-btn">AI Agent</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="main-viewport" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+      <!-- Dynamic Screen Content -->
+    </main>
+  </div>
+
+  <!-- AI Agent Slide-Over Drawer -->
+  <div id="ai-drawer-backdrop" onclick="toggleAiDrawer(false)" class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs hidden"></div>
+  <aside id="ai-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white border-l border-slate-200 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+    <div class="h-16 px-5 border-b border-slate-100 flex items-center justify-between bg-slate-900 text-white shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <h3 id="ai-drawer-title" class="font-display font-bold text-sm">PropertyAZ AI Agent</h3>
+          <span id="ai-drawer-sub" class="block text-[11px] text-emerald-300">Natural-language property search & analytics</span>
+        </div>
+      </div>
+      <button onclick="toggleAiDrawer(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Quick Prompt Suggestions -->
+    <div id="ai-suggestions" class="p-3 bg-slate-50 border-b border-slate-200/80 flex flex-wrap gap-1.5 shrink-0">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Chat History -->
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Chat Input -->
+    <form onsubmit="handleAiSubmit(event)" class="p-3.5 border-t border-slate-200 bg-white flex items-center gap-2 shrink-0">
+      <input id="ai-input" type="text" placeholder="Ask AI: e.g. 2-room apartment in Baku under 150,000 AZN near metro..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs focus:outline-none focus:border-emerald-500 focus:bg-white" />
+      <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 inline-flex items-center gap-1">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+      </button>
+    </form>
+  </aside>
+
+  <!-- Compare Properties Modal -->
+  <div id="compare-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="compare-modal-title" class="font-display font-bold text-base text-slate-900">Side-by-Side Property Comparison</h3>
+          <p id="compare-modal-sub" class="text-xs text-slate-500">Compare asking price, ML valuation, VDI %, and estimated rental yield</p>
+        </div>
+        <button onclick="closeCompareModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="compare-modal-body" class="p-6 overflow-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 border border-slate-700">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-msg">Done</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // I18N BILINGUAL DICTIONARY (EN DEFAULT + RU TOGGLE)
+    // =========================================================================
+    const I18N = {
+      en: {
+        brandSub: 'Baku PropTech & AI',
+        marketplaceSection: 'Marketplace',
+        aiSection: 'AI & Analytics Engine',
+        navHome: '1. Homepage',
+        navSearch: '2. Property Search & Map',
+        navDetails: '3. Property Details',
+        navDashboard: '4. User Dashboard',
+        navAdd: '5. Add Property',
+        navAbout: '6. About Us',
+        navValuation: 'AI Property Valuation',
+        navAnalytics: 'Market Analytics',
+        navDealFinder: 'Deal Finder (VDI)',
+        navForecasting: 'Price Forecasting',
+        compareBtn: 'Compare Properties',
+        verifiedPill: '14,820 Verified',
+        aiAgentBtn: 'AI Agent',
+        aiDrawerTitle: 'PropertyAZ AI Agent',
+        aiDrawerSub: 'Natural-language property search & analytics',
+        aiPlaceholder: 'e.g. Find a 2-room apartment in Baku under 150,000 AZN near metro...',
+        aiWelcome: 'Hello! I am the <strong>PropertyAZ AI Agent</strong>. Ask me to find apartments, calculate rental yield, or compare Baku districts. Try one of the prompts above!',
+        aiChips: [
+          'Find 2-room apartment in Baku under 150,000 AZN near metro',
+          'Best undervalued deals in Yasamal',
+          'Compare Sabail vs Narimanov price/m²'
+        ],
+        screens: {
+          home: { title: 'Baku Real Estate Marketplace', pill: 'Homepage', subtitle: 'Buy, rent, sell, and value properties with live ML market intelligence' },
+          search: { title: 'Property Search & Interactive Map', pill: 'Search & Map', subtitle: 'Filter apartments, villas, and commercial spaces across Baku with map pins' },
+          details: { title: 'Property Details & Investment Calculators', pill: 'Property Page', subtitle: '360° virtual tour, ML valuation, mortgage & rental yield calculators, and viewing booking' },
+          dashboard: { title: 'User Dashboard & Portfolio', pill: 'My Account', subtitle: 'Favorites, viewing history, my listings, messages, scheduled viewings & price alerts' },
+          add: { title: 'Add Property Listing', pill: 'Publish', subtitle: 'List your property for sale or rent with instant ML price recommendation' },
+          about: { title: 'About PropertyAZ.ai', pill: 'About Us', subtitle: 'How our AI-powered Baku real estate marketplace and valuation engine works' },
+          valuation: { title: 'AI Property Valuation Calculator', pill: 'AI Valuation', subtitle: 'Instant market value estimation based on property specs and Baku comparables' },
+          analytics: { title: 'Market Analytics & District Insights', pill: 'Analytics', subtitle: 'Multi-district historical price trends, supply/demand, and liquidity metrics' },
+          dealfinder: { title: 'Deal Finder (Undervalued Opportunities)', pill: 'Deal Finder', subtitle: 'Properties listed below ML fair value ranked by Valuation Discount Index (VDI)' },
+          forecasting: { title: 'Predictive Price & Yield Forecasting', pill: 'Forecasting', subtitle: 'Time-series ML price projections with 95% confidence intervals' }
+        }
+      },
+      ru: {
+        brandSub: 'Недвижимость и AI Баку',
+        marketplaceSection: 'Маркетплейс',
+        aiSection: 'AI и Аналитика',
+        navHome: '1. Главная',
+        navSearch: '2. Поиск и Карта',
+        navDetails: '3. Страница объекта',
+        navDashboard: '4. Личный кабинет',
+        navAdd: '5. Разместить объект',
+        navAbout: '6. О компании',
+        navValuation: 'AI Оценка стоимости',
+        navAnalytics: 'Аналитика рынка',
+        navDealFinder: 'Поиск сделок (VDI)',
+        navForecasting: 'Прогнозирование цен',
+        compareBtn: 'Сравнение объектов',
+        verifiedPill: '14,820 проверено',
+        aiAgentBtn: 'AI Агент',
+        aiDrawerTitle: 'PropertyAZ AI Агент',
+        aiDrawerSub: 'Умный подбор недвижимости и аналитика Баку',
+        aiPlaceholder: 'Например: Найди 2-комнатную квартиру в Баку до 150 000 AZN рядом с метро...',
+        aiWelcome: 'Здравствуйте! Я <strong>PropertyAZ AI Агент</strong>. Напишите запрос своими словами — я подберу объекты, сравню районы Баку или оценю доходность. Попробуйте готовые запросы выше!',
+        aiChips: [
+          'Найди двухкомнатную квартиру в Баку до 150 000 AZN рядом с метро',
+          'Лучшие недооцененные квартиры в Ясамале',
+          'Сравни цены за м² в Сабаиле и Нариманове'
+        ],
+        screens: {
+          home: { title: 'Маркетплейс недвижимости Баку', pill: 'Главная', subtitle: 'Покупка, аренда, продажа и AI-оценка рыночной стоимости недвижимости' },
+          search: { title: 'Поиск недвижимости и Интерактивная карта', pill: 'Поиск и Карта', subtitle: 'Квартиры, дома, виллы и коммерция с фильтрами, картой Баку и сортировкой' },
+          details: { title: 'Карточка объекта и Калькуляторы', pill: 'Объект', subtitle: '360° тур, AI-оценка, расчёт ипотеки и арендной доходности, запись на просмотр' },
+          dashboard: { title: 'Личный кабинет пользователя', pill: 'Кабинет', subtitle: 'Избранное, история просмотров, мои объявления, сообщения, просмотры и уведомления' },
+          add: { title: 'Разместить объявление', pill: 'Публикация', subtitle: 'Продать или сдать недвижимость с автоматической AI-подсказкой цены' },
+          about: { title: 'О платформе PropertyAZ.ai', pill: 'О компании', subtitle: 'Наша миссия, AI-технологии оценки, партнёры и контакты в Баку' },
+          valuation: { title: 'AI Оценка рыночной стоимости', pill: 'AI Оценка', subtitle: 'Автоматический расчёт справедливой цены квартиры или дома по параметрам' },
+          analytics: { title: 'Аналитика рынка и районов Баку', pill: 'Аналитика', subtitle: 'Динамика цен по районам, средняя стоимость м², спрос и предложение' },
+          dealfinder: { title: 'Поиск выгодных сделок (Deal Finder)', pill: 'Deal Finder', subtitle: 'Объекты ниже рыночной оценки с расчётом инвестиционной доходности' },
+          forecasting: { title: 'ML Прогнозирование цен и доходности', pill: 'Прогноз', subtitle: 'Прогноз изменения стоимости недвижимости с доверительным интервалом 95%' }
+        }
+      }
+    };
+
+    // =========================================================================
+    // STATE & REALISTIC BAKU REAL ESTATE DATASET
+    // =========================================================================
+    const AZN_TO_USD = 1 / 1.7;
+
+    const state = {
+      lang: 'en', // Default English, switchable to 'ru'
+      currentScreen: 'home',
+      currency: 'AZN',
+      selectedListingId: 'apt-101',
+      activePhotoIdx: 0,
+      tour360Active: false,
+      favorites: new Set(['apt-101', 'apt-103']),
+      compareIds: new Set(['apt-101', 'apt-103']),
+      viewedHistory: ['apt-101', 'apt-103', 'apt-104'],
+      priceAlerts: new Set(['apt-101']),
+      // Home search bar state
+      homeDealMode: 'buy', // 'buy' | 'rent'
+      homeQuery: '',
+      homeCategory: 'All',
+      // Search & Map filters
+      searchFilters: {
+        dealMode: 'buy',
+        category: 'All', // 'All' | 'Apartment' | 'House/Villa' | 'Commercial'
+        district: 'All',
+        minPrice: '',
+        maxPrice: '',
+        minArea: '',
+        maxArea: '',
+        rooms: 'All',
+        marketType: 'All', // 'All' | 'New Build' | 'Secondary'
+        sortBy: 'featured', // 'featured' | 'priceAsc' | 'priceDesc' | 'newest' | 'rating'
+        showMap: true,
+      },
+      // Mortgage & Rental Yield Calculator state
+      mortgageDownPct: 20,
+      mortgageYears: 20,
+      mortgageRate: 8,
+      // User Dashboard tab
+      dashboardTab: 'favorites', // 'favorites' | 'history' | 'mylistings' | 'messages' | 'viewings' | 'alerts' | 'settings'
+      scheduledViewings: [
+        { id: 'vw-1', listingId: 'apt-101', date: '2026-12-16', time: '14:30', status: 'Confirmed', agent: 'Kamran Aliyev' }
+      ],
+      messages: [
+        { id: 'm-1', sender: 'Kamran Aliyev (PASHA Real Estate)', listing: 'Renessans Palace 3-Room', text: 'Hello! The owner is ready to discuss a slight discount for a cash buyer.', time: '11:20' },
+        { id: 'm-2', sender: 'Leyla Mammadova (Owner)', listing: 'Ganjlik Residence 2-Room', text: 'Kupcha (extract) is ready. You can view the apartment tomorrow after 17:00.', time: 'Yesterday' }
+      ],
+      userListings: [
+        { id: 'usr-201', title: '2-Room Renovated Flat near 28 May Metro', district: 'Nasimi', area: 74, rooms: 2, price: 185000, dealMode: 'buy', status: 'Active • Verified', views: 342 }
+      ],
+      // AI Property Valuation state
+      valForm: {
+        district: 'Yasamal',
+        category: 'Apartment',
+        marketType: 'New Build',
+        renovation: 'Renovated',
+        rooms: 3,
+        area: 105,
+        floor: 9,
+        totalFloors: 16,
+        nearMetro: true,
+        hasKupcha: true
+      },
+      // Market Analytics state
+      analyticsRange: '1Y',
+      analyticsDistricts: ['Sabail', 'Nasimi', 'Yasamal', 'Narimanov', 'Khatai'],
+      // Deal Finder state
+      dealFilters: { district: 'All', rooms: 'All', minVdi: 7 },
+      // Forecasting state
+      forecastDistrict: 'Yasamal',
+      forecastPeriod: '6',
+      // AI Chat messages
+      aiHistory: []
+    };
+
+    const DISTRICTS_DATA = {
+      Sabail: {
+        medianSqm: 3150, avgSqm: 3420, listings: 2140, yoy: 8.2, dom: 34, yieldPct: 6.1, color: '#059669',
+        history: [2720, 2760, 2810, 2850, 2890, 2940, 2980, 3010, 3050, 3090, 3120, 3150],
+        forecast: { '3': [3195, 3240, 3285], '6': [3195, 3240, 3285, 3330, 3370, 3415], '12': [3195, 3240, 3285, 3330, 3370, 3415, 3450, 3490, 3530, 3565, 3600, 3640] },
+        metrics: { r2: 0.94, mae: 68, mape: '2.1%', samples: 2140, reliable: true }
+      },
+      Nasimi: {
+        medianSqm: 2680, avgSqm: 2840, listings: 2890, yoy: 7.1, dom: 38, yieldPct: 6.4, color: '#0ea5e9',
+        history: [2380, 2410, 2440, 2470, 2495, 2520, 2550, 2580, 2610, 2635, 2660, 2680],
+        forecast: { '3': [2710, 2745, 2775], '6': [2710, 2745, 2775, 2810, 2840, 2875], '12': [2710, 2745, 2775, 2810, 2840, 2875, 2905, 2935, 2965, 2995, 3025, 3055] },
+        metrics: { r2: 0.92, mae: 74, mape: '2.6%', samples: 2890, reliable: true }
+      },
+      Narimanov: {
+        medianSqm: 2490, avgSqm: 2610, listings: 3120, yoy: 6.8, dom: 31, yieldPct: 6.7, color: '#6366f1',
+        history: [2230, 2255, 2280, 2300, 2325, 2350, 2375, 2400, 2425, 2450, 2470, 2490],
+        forecast: { '3': [2520, 2550, 2580], '6': [2520, 2550, 2580, 2610, 2640, 2670], '12': [2520, 2550, 2580, 2610, 2640, 2670, 2695, 2725, 2750, 2780, 2805, 2835] },
+        metrics: { r2: 0.93, mae: 62, mape: '2.4%', samples: 3120, reliable: true }
+      },
+      Yasamal: {
+        medianSqm: 2240, avgSqm: 2360, listings: 3450, yoy: 6.2, dom: 29, yieldPct: 6.9, color: '#10b981',
+        history: [2010, 2030, 2050, 2075, 2095, 2115, 2140, 2160, 2185, 2205, 2225, 2240],
+        forecast: { '3': [2265, 2290, 2315], '6': [2265, 2290, 2315, 2345, 2370, 2395], '12': [2265, 2290, 2315, 2345, 2370, 2395, 2420, 2445, 2470, 2495, 2520, 2545] },
+        metrics: { r2: 0.95, mae: 54, mape: '2.2%', samples: 3450, reliable: true }
+      },
+      Khatai: {
+        medianSqm: 2150, avgSqm: 2290, listings: 2180, yoy: 5.9, dom: 36, yieldPct: 6.5, color: '#f59e0b',
+        history: [1940, 1960, 1980, 2000, 2015, 2035, 2055, 2075, 2095, 2115, 2135, 2150],
+        forecast: { '3': [2175, 2200, 2220], '6': [2175, 2200, 2220, 2245, 2270, 2290], '12': [2175, 2200, 2220, 2245, 2270, 2290, 2315, 2335, 2360, 2380, 2405, 2425] },
+        metrics: { r2: 0.91, mae: 71, mape: '3.1%', samples: 2180, reliable: true }
+      },
+      Binagadi: {
+        medianSqm: 1790, avgSqm: 1880, listings: 1040, yoy: 4.5, dom: 44, yieldPct: 7.2, color: '#64748b',
+        history: [1650, 1665, 1680, 1690, 1705, 1715, 1730, 1745, 1755, 1770, 1780, 1790],
+        forecast: { '3': [1805, 1820, 1835], '6': [1805, 1820, 1835, 1850, 1865, 1880], '12': [1805, 1820, 1835, 1850, 1865, 1880, 1895, 1910, 1925, 1940, 1955, 1970] },
+        metrics: { r2: 0.88, mae: 82, mape: '3.9%', samples: 1040, reliable: true }
+      },
+      Pirallahi: {
+        medianSqm: 1120, avgSqm: 1180, listings: 24, yoy: 1.2, dom: 92, yieldPct: 4.8, color: '#94a3b8',
+        history: [], metrics: { reliable: false, samples: 24, requiredSamples: 250, coverageMonths: 3 }
+      }
+    };
+
+    const MONTHS_12 = ['Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'May 26', 'Jun 26', 'Jul 26', 'Aug 26', 'Sep 26', 'Oct 26', 'Nov 26', 'Dec 26'];
+
+    const LISTINGS = [
+      {
+        id: 'apt-101',
+        title: 'Modern 3-Room Residence near Elmlar Akademiyasi',
+        titleRu: 'Современная 3-комнатная квартира у м. Элмляр Академиясы',
+        dealMode: 'buy',
+        category: 'Apartment',
+        district: 'Yasamal',
+        address: 'Zahid Khalilov St. 42, Baku',
+        rooms: 3,
+        area: 115,
+        floor: '11 / 16',
+        marketType: 'New Build',
+        renovation: 'Renovated',
+        askingPrice: 235000,
+        estimatedPrice: 268000,
+        monthlyRentEst: 1350,
+        rating: 4.9,
+        verified: true,
+        featured: true,
+        popular: true,
+        addedOrder: 1,
+        addedAgo: '2h ago',
+        complex: 'Renessans Palace',
+        metro: 'Elmlar Akademiyasi (4 min)',
+        nearMetro: true,
+        hasKupcha: true,
+        mapX: 36,
+        mapY: 56,
+        agent: { name: 'Kamran Aliyev', role: 'Senior Advisor • PASHA Real Estate', phone: '+994 50 214 88 90' },
+        infra: ['Metro Elmlar (320m)', 'Baku State University (450m)', 'Bravo Supermarket (150m)', 'Park Yasamal (200m)'],
+        description: 'Bright corner 3-room apartment in premium gated complex Renessans Palace. Panoramic city view, underfloor heating, Italian kitchen appliances, underground parking, and 24/7 security. Title deed (Kupcha) ready.',
+        gradient: 'from-emerald-600/20 via-teal-500/10 to-slate-200',
+        priceHistory: [
+          { date: 'Sep 26', price: 255000 },
+          { date: 'Oct 26', price: 248000 },
+          { date: 'Nov 26', price: 240000 },
+          { date: 'Dec 26', price: 235000 }
+        ]
+      },
+      {
+        id: 'apt-102',
+        title: 'Panoramic Sea-View 4-Room Apartment, Port Baku',
+        titleRu: 'Панорамная 4-комнатная квартира с видом на море, Port Baku',
+        dealMode: 'buy',
+        category: 'Apartment',
+        district: 'Sabail',
+        address: 'Neftchilar Ave 153, Baku',
+        rooms: 4,
+        area: 185,
+        floor: '19 / 28',
+        marketType: 'New Build',
+        renovation: 'Renovated',
+        askingPrice: 645000,
+        estimatedPrice: 630000,
+        monthlyRentEst: 3400,
+        rating: 4.95,
+        verified: true,
+        featured: true,
+        popular: true,
+        addedOrder: 2,
+        addedAgo: '5h ago',
+        complex: 'Port Baku Residence',
+        metro: '28 May (8 min)',
+        nearMetro: true,
+        hasKupcha: true,
+        mapX: 64,
+        mapY: 64,
+        agent: { name: 'Nigar Hasanova', role: 'Luxury Portfolio Director', phone: '+994 50 311 45 12' },
+        infra: ['Seaside Boulevard (100m)', 'Port Baku Mall (50m)', '28 May Metro (650m)', 'International School (800m)'],
+        description: 'Signature Caspian Sea panorama in Port Baku Residence. Designer interior, private wellness club access, concierge service, and two underground parking spaces.',
+        gradient: 'from-sky-600/20 via-indigo-500/10 to-slate-200',
+        priceHistory: [
+          { date: 'Sep 26', price: 660000 },
+          { date: 'Nov 26', price: 650000 },
+          { date: 'Dec 26', price: 645000 }
+        ]
+      },
+      {
+        id: 'apt-103',
+        title: 'Bright 2-Room Apartment right by Ganjlik Metro',
+        titleRu: 'Светлая 2-комнатная квартира рядом с м. Гянджлик',
+        dealMode: 'buy',
+        category: 'Apartment',
+        district: 'Narimanov',
+        address: 'Fatali Khan Khoyski 88, Baku',
+        rooms: 2,
+        area: 74,
+        floor: '7 / 14',
+        marketType: 'New Build',
+        renovation: 'Renovated',
+        askingPrice: 144000,
+        estimatedPrice: 169000,
+        monthlyRentEst: 880,
+        rating: 4.85,
+        verified: true,
+        featured: true,
+        popular: true,
+        addedOrder: 3,
+        addedAgo: '6h ago',
+        complex: 'Ganjlik Residence',
+        metro: 'Ganjlik (3 min)',
+        nearMetro: true,
+        hasKupcha: true,
+        mapX: 54,
+        mapY: 36,
+        agent: { name: 'Leyla Mammadova', role: 'Verified Property Owner', phone: '+994 55 602 19 44' },
+        infra: ['Ganjlik Metro (220m)', 'Ganjlik Mall (250m)', 'Dada Gorgud Park (400m)', 'School #47 (300m)'],
+        description: 'High-demand 2-room apartment 3 minutes from Ganjlik Metro and Ganjlik Mall. Priced 14.8% below ML district estimate for fast sale. Ideal both for living and high-yield rental.',
+        gradient: 'from-indigo-600/20 via-emerald-500/10 to-slate-200',
+        priceHistory: [
+          { date: 'Oct 26', price: 158000 },
+          { date: 'Nov 26', price: 151000 },
+          { date: 'Dec 26', price: 144000 }
+        ]
+      },
+      {
+        id: 'apt-104',
+        title: 'White City Boulevard 3-Room Shell & Core',
+        titleRu: '3-комнатная квартира в Baku White City (Под маяк)',
+        dealMode: 'buy',
+        category: 'Apartment',
+        district: 'Khatai',
+        address: 'Baku White City, Central Park',
+        rooms: 3,
+        area: 132,
+        floor: '5 / 7',
+        marketType: 'New Build',
+        renovation: 'Shell & Core',
+        askingPrice: 245000,
+        estimatedPrice: 284000,
+        monthlyRentEst: 1450,
+        rating: 4.8,
+        verified: true,
+        featured: false,
+        popular: true,
+        addedOrder: 4,
+        addedAgo: '1d ago',
+        complex: 'Baku White City',
+        metro: 'Khatai (7 min)',
+        nearMetro: true,
+        hasKupcha: true,
+        mapX: 76,
+        mapY: 58,
+        agent: { name: 'Rauf Guliyev', role: 'White City Specialist', phone: '+994 50 490 77 31' },
+        infra: ['Central Park Boulevard (120m)', 'Baku French Lyceum (400m)', 'Khatai Metro (600m)', 'Amay Shopping (550m)'],
+        description: 'Parisian-style low-rise residence in Baku White City. 3.3m ceiling height, spacious balcony facing green boulevard, and immediate renovation access.',
+        gradient: 'from-amber-500/20 via-emerald-500/10 to-slate-200',
+        priceHistory: [
+          { date: 'Oct 26', price: 265000 },
+          { date: 'Nov 26', price: 252000 },
+          { date: 'Dec 26', price: 245000 }
+        ]
+      },
+      {
+        id: 'apt-105',
+        title: 'Cozy 2-Room Apartment near Inshaatchilar Metro',
+        titleRu: 'Уютная 2-комнатная квартира у м. Иншаатчылар',
+        dealMode: 'buy',
+        category: 'Apartment',
+        district: 'Yasamal',
+        address: 'Sharifzade St. 112, Baku',
+        rooms: 2,
+        area: 66,
+        floor: '6 / 12',
+        marketType: 'New Build',
+        renovation: 'Renovated',
+        askingPrice: 132000,
+        estimatedPrice: 149000,
+        monthlyRentEst: 780,
+        rating: 4.75,
+        verified: true,
+        featured: true,
+        popular: false,
+        addedOrder: 5,
+        addedAgo: '1d ago',
+        complex: 'Yasamal Park Towers',
+        metro: 'Inshaatchilar (2 min)',
+        nearMetro: true,
+        hasKupcha: true,
+        mapX: 28,
+        mapY: 48,
+        agent: { name: 'Aynur Kerimova', role: 'Yasamal District Broker', phone: '+994 70 812 33 09' },
+        infra: ['Inshaatchilar Metro (160m)', 'Baku Mall (500m)', 'Medical Center (220m)', 'Supermarket 24/7 (80m)'],
+        description: 'Turnkey 2-room flat steps from Inshaatchilar metro station. Fresh modern renovation, combi heating system, and strong tenant demand.',
+        gradient: 'from-teal-600/20 via-emerald-500/10 to-slate-200',
+        priceHistory: [
+          { date: 'Nov 26', price: 138000 },
+          { date: 'Dec 26', price: 132000 }
+        ]
+      },
+      {
+        id: 'apt-106',
+        title: 'Modern 4-Bedroom Villa with Pool in Badamdar',
+        titleRu: 'Современная 4-комнатная вилла с бассейном в Бадамдаре',
+        dealMode: 'buy',
+        category: 'House/Villa',
+        district: 'Sabail',
+        address: 'Badamdar 3rd Massif, Baku',
+        rooms: 4,
+        area: 260,
+        floor: '2 / 2',
+        marketType: 'New Build',
+        renovation: 'Renovated',
+        askingPrice: 460000,
+        estimatedPrice: 515000,
+        monthlyRentEst: 2800,
+        rating: 4.9,
+        verified: true,
+        featured: true,
+        popular: true,
+        addedOrder: 6,
+        addedAgo: '2d ago',
+        complex: 'Badamdar Hills',
+        metro: 'Icherisheher (10 min drive)',
+        nearMetro: false,
+        hasKupcha: true,
+        mapX: 32,
+        mapY: 74,
+        agent: { name: 'Nigar Hasanova', role: 'Luxury Portfolio Director', phone: '+994 50 311 45 12' },
+        infra: ['Oxford School Baku (600m)', 'Botanical Garden (900m)', 'Caspian Hospital (750m)', 'Market & Pharmacy (300m)'],
+        description: 'Detached 2-story villa on 4.5 sot land plot with heated swimming pool, landscaped courtyard, smart-home climate control, and full title deeds for house and land.',
+        gradient: 'from-emerald-700/20 via-lime-500/10 to-slate-200',
+        priceHistory: [
+          { date: 'Oct 26', price: 485000 },
+          { date: 'Dec 26', price: 460000 }
+        ]
+      },
+      {
+        id: 'apt-107',
+        title: 'Class-A Street-Front Commercial Space, 28 May',
+        titleRu: 'Коммерческое помещение на первой линии, 28 Мая',
+        dealMode: 'buy',
+        category: 'Commercial',
+        district: 'Nasimi',
+        address: '28 May St. 34, Baku',
+        rooms: 3,
+        area: 140,
+        floor: '1 / 12',
+        marketType: 'New Build',
+        renovation: 'Renovated',
+        askingPrice: 490000,
+        estimatedPrice: 535000,
+        monthlyRentEst: 3800,
+        rating: 4.85,
+        verified: true,
+        featured: false,
+        popular: true,
+        addedOrder: 7,
+        addedAgo: '2d ago',
+        complex: 'Central Business Line',
+        metro: '28 May (3 min)',
+        nearMetro: true,
+        hasKupcha: true,
+        mapX: 52,
+        mapY: 54,
+        agent: { name: 'Orkhan Sadiqov', role: 'Commercial Real Estate Lead', phone: '+994 50 225 67 00' },
+        infra: ['28 May Metro (240m)', '28 Mall (300m)', 'Bank & Business Hub (100m)', 'High Foot Traffic Zone'],
+        description: 'High-visibility ground-floor commercial retail/office unit with 4.2m vitrine windows and active corporate tenant generating 9.3% gross annual yield.',
+        gradient: 'from-slate-700/20 via-sky-500/10 to-slate-200',
+        priceHistory: [
+          { date: 'Nov 26', price: 510000 },
+          { date: 'Dec 26', price: 490000 }
+        ]
+      },
+      {
+        id: 'apt-108',
+        title: 'For Rent: Designer 2-Room Flat near Nizami Metro',
+        titleRu: 'Аренда: Дизайнерская 2-комнатная квартира у м. Низами',
+        dealMode: 'rent',
+        category: 'Apartment',
+        district: 'Nasimi',
+        address: 'Jafar Jabbarli 40, Baku',
+        rooms: 2,
+        area: 82,
+        floor: '10 / 17',
+        marketType: 'New Build',
+        renovation: 'Renovated',
+        askingPrice: 1100,
+        estimatedPrice: 1220,
+        monthlyRentEst: 1100,
+        rating: 4.9,
+        verified: true,
+        featured: true,
+        popular: true,
+        addedOrder: 8,
+        addedAgo: '3h ago',
+        complex: 'Caspian Plaza Residences',
+        metro: 'Nizami (2 min)',
+        nearMetro: true,
+        hasKupcha: true,
+        mapX: 44,
+        mapY: 57,
+        agent: { name: 'Kamran Aliyev', role: 'Senior Advisor • PASHA Real Estate', phone: '+994 50 214 88 90' },
+        infra: ['Nizami Metro (180m)', 'Winter Park (350m)', 'Caspian Plaza Business Center (100m)', 'Coffee & Dining (50m)'],
+        description: 'Fully furnished executive 2-room apartment available for long-term rent. High-speed fiber internet, dishwasher, smart TV, and underground garage included.',
+        gradient: 'from-purple-600/20 via-indigo-500/10 to-slate-200',
+        priceHistory: [
+          { date: 'Nov 26', price: 1200 },
+          { date: 'Dec 26', price: 1100 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // FORMATTING & METRICS HELPERS
+    // =========================================================================
+    function formatPrice(amountAZN, compact = false, isRent = false) {
+      const val = state.currency === 'AZN' ? amountAZN : Math.round(amountAZN * AZN_TO_USD);
+      const symbol = state.currency === 'AZN' ? '₼' : '$';
+      const suffix = isRent ? (state.lang === 'en' ? '/mo' : '/мес') : '';
+      if (compact && val >= 1000) {
+        return `${symbol}${(val / 1000).toFixed(0)}k${suffix}`;
+      }
+      return `${symbol}${val.toLocaleString('en-US')}${suffix}`;
+    }
+
+    function formatSqm(sqmAZN) {
+      const val = state.currency === 'AZN' ? sqmAZN : Math.round(sqmAZN * AZN_TO_USD);
+      const symbol = state.currency === 'AZN' ? '₼' : '$';
+      return `${symbol}${val.toLocaleString('en-US')}/m²`;
+    }
+
+    function getListingMetrics(item) {
+      const pricePerSqm = Math.round(item.askingPrice / item.area);
+      const estPerSqm = Math.round(item.estimatedPrice / item.area);
+      const vdi = ((item.estimatedPrice - item.askingPrice) / item.estimatedPrice) * 100;
+      const annualRent = (item.monthlyRentEst || Math.round(item.askingPrice * 0.0055)) * 12;
+      const grossYield = item.dealMode === 'buy' ? ((annualRent / item.askingPrice) * 100) : 0;
+      return { pricePerSqm, estPerSqm, vdi, grossYield };
+    }
+
+    function getTitle(item) {
+      return state.lang === 'ru' && item.titleRu ? item.titleRu : item.title;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    // =========================================================================
+    // LANGUAGE & CURRENCY SWITCHERS
+    // =========================================================================
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.getElementById('btn-lang-en').className = lang === 'en'
+        ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition-all'
+        : 'px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all';
+      document.getElementById('btn-lang-ru').className = lang === 'ru'
+        ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition-all'
+        : 'px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all';
+
+      renderSidebar();
+      renderAiDrawerChrome();
+      navigateTo(state.currentScreen, false);
+      showToast(lang === 'en' ? 'Language switched to English' : 'Язык переключён на русский');
+    }
+
+    function setCurrency(curr) {
+      state.currency = curr;
+      document.getElementById('btn-azn').className = curr === 'AZN'
+        ? 'px-2 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition-all'
+        : 'px-2 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all';
+      document.getElementById('btn-usd').className = curr === 'USD'
+        ? 'px-2 py-1 rounded-md bg-white text-slate-900 shadow-2xs transition-all'
+        : 'px-2 py-1 rounded-md text-slate-500 hover:text-slate-800 transition-all';
+
+      renderCurrentScreen();
+      showToast(state.lang === 'en' ? `Currency switched to ${curr}` : `Валюта переключена на ${curr}`);
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.toggle('hidden');
+    }
+
+    function toggleFavorite(id, event) {
+      if (event) event.stopPropagation();
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
+        showToast(state.lang === 'en' ? 'Removed from Favorites' : 'Удалено из избранного');
+      } else {
+        state.favorites.add(id);
+        showToast(state.lang === 'en' ? 'Saved to Favorites' : 'Добавлено в избранное');
+      }
+      document.getElementById('header-fav-count').textContent = state.favorites.size;
+      renderCurrentScreen();
+    }
+
+    function toggleCompare(id, event) {
+      if (event) event.stopPropagation();
+      if (state.compareIds.has(id)) {
+        state.compareIds.delete(id);
+        showToast(state.lang === 'en' ? 'Removed from Comparison' : 'Убрано из сравнения');
+      } else {
+        if (state.compareIds.size >= 3) {
+          showToast(state.lang === 'en' ? 'Maximum 3 properties can be compared' : 'Можно сравнить максимум 3 объекта');
+          return;
+        }
+        state.compareIds.add(id);
+        showToast(state.lang === 'en' ? 'Added to Comparison' : 'Добавлено к сравнению');
+      }
+      document.getElementById('compare-count-badge').textContent = state.compareIds.size;
+      renderCurrentScreen();
+    }
+
+    function openListingDetails(id) {
+      state.selectedListingId = id;
+      state.activePhotoIdx = 0;
+      state.tour360Active = false;
+      if (!state.viewedHistory.includes(id)) {
+        state.viewedHistory.unshift(id);
+      }
+      navigateTo('details');
+    }
+
+    // =========================================================================
+    // SIDEBAR & NAVIGATION ROUTER
+    // =========================================================================
+    function renderSidebar() {
+      const t = I18N[state.lang];
+      document.getElementById('brand-sub').textContent = t.brandSub;
+      document.getElementById('lbl-compare-btn').textContent = t.compareBtn;
+      document.getElementById('lbl-verified-pill').textContent = t.verifiedPill;
+      document.getElementById('lbl-ai-agent-btn').textContent = t.aiAgentBtn;
+
+      const marketplaceItems = [
+        { id: 'home', icon: 'home', label: t.navHome },
+        { id: 'search', icon: 'map-pin', label: t.navSearch },
+        { id: 'details', icon: 'building', label: t.navDetails },
+        { id: 'dashboard', icon: 'user-check', label: t.navDashboard },
+        { id: 'add', icon: 'plus-circle', label: t.navAdd },
+        { id: 'about', icon: 'info', label: t.navAbout },
+      ];
+
+      const aiItems = [
+        { id: 'valuation', icon: 'calculator', label: t.navValuation, badge: 'NEW' },
+        { id: 'analytics', icon: 'bar-chart-3', label: t.navAnalytics },
+        { id: 'dealfinder', icon: 'sparkles', label: t.navDealFinder, badge: 'VDI' },
+        { id: 'forecasting', icon: 'trending-up', label: t.navForecasting },
+      ];
+
+      const renderNavBtn = (item) => {
+        const active = state.currentScreen === item.id;
+        return `
+          <button onclick="navigateTo('${item.id}')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-smooth ${active ? 'bg-emerald-50 text-emerald-700 font-bold border border-emerald-200/80' : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900'}">
+            <span class="flex items-center gap-2.5 truncate">
+              <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 ${active ? 'text-emerald-600' : 'text-slate-400'}"></i>
+              <span class="truncate">${item.label}</span>
+            </span>
+            ${item.badge ? `<span class="px-1.5 py-0.5 text-[9px] font-bold rounded ${item.badge === 'NEW' ? 'bg-slate-900 text-white' : 'bg-emerald-100 text-emerald-800'}">${item.badge}</span>` : ''}
+          </button>
+        `;
+      };
+
+      document.getElementById('sidebar-nav').innerHTML = `
+        <div>
+          <div class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">${t.marketplaceSection}</div>
+          <div class="space-y-1">${marketplaceItems.map(renderNavBtn).join('')}</div>
+        </div>
+        <div>
+          <div class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700">${t.aiSection}</div>
+          <div class="space-y-1">${aiItems.map(renderNavBtn).join('')}</div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function navigateTo(screen, scrollTop = true) {
+      state.currentScreen = screen;
+      renderSidebar();
+
+      const meta = I18N[state.lang].screens[screen];
+      document.getElementById('page-title').textContent = meta.title;
+      document.getElementById('screen-pill').textContent = meta.pill;
+      document.getElementById('page-subtitle').textContent = meta.subtitle;
+
+      if (!document.getElementById('sidebar').classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleMobileSidebar();
+      }
+
+      renderCurrentScreen();
+      if (scrollTop) document.getElementById('main-viewport').scrollTop = 0;
+    }
+
+    function renderCurrentScreen() {
+      const vp = document.getElementById('main-viewport');
+      switch (state.currentScreen) {
+        case 'home': vp.innerHTML = renderHomeScreen(); break;
+        case 'search': vp.innerHTML = renderSearchScreen(); break;
+        case 'details': vp.innerHTML = renderDetailsScreen(); break;
+        case 'dashboard': vp.innerHTML = renderDashboardScreen(); break;
+        case 'add': vp.innerHTML = renderAddPropertyScreen(); break;
+        case 'about': vp.innerHTML = renderAboutScreen(); break;
+        case 'valuation': vp.innerHTML = renderValuationScreen(); break;
+        case 'analytics': vp.innerHTML = renderAnalyticsScreen(); break;
+        case 'dealfinder': vp.innerHTML = renderDealFinderScreen(); break;
+        case 'forecasting': vp.innerHTML = renderForecastingScreen(); break;
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // REUSABLE PROPERTY CARD COMPONENT
+    // =========================================================================
+    function renderPropertyCard(item) {
+      const en = state.lang === 'en';
+      const { pricePerSqm, vdi, grossYield } = getListingMetrics(item);
+      const isFav = state.favorites.has(item.id);
+      const isCmp = state.compareIds.has(item.id);
+      const isRent = item.dealMode === 'rent';
+
+      return `
+        <div onclick="openListingDetails('${item.id}')" class="bg-white rounded-xl border border-slate-200/90 overflow-hidden card-shadow card-hover cursor-pointer transition-smooth flex flex-col justify-between group">
+          <div>
+            <!-- Visual Header -->
+            <div class="relative h-40 bg-gradient-to-br ${item.gradient} p-3.5 flex flex-col justify-between border-b border-slate-100">
+              <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 200 120" fill="none">
+                <rect x="18" y="25" width="46" height="95" rx="3" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="74" y="10" width="56" height="110" rx="3" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="140" y="36" width="42" height="84" rx="3" stroke="#0f172a" stroke-width="1.2"/>
+              </svg>
+
+              <div class="relative flex items-center justify-between gap-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-white/95 text-[11px] font-bold text-slate-800 shadow-2xs">${item.district}</span>
+                  ${item.verified ? `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-semibold inline-flex items-center gap-1"><i data-lucide="badge-check" class="w-3 h-3"></i> ${en ? 'Verified' : 'Проверено'}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="toggleCompare('${item.id}', event)" class="w-7 h-7 rounded-full ${isCmp ? 'bg-slate-900 text-white' : 'bg-white/95 text-slate-600'} flex items-center justify-center shadow-2xs" title="${en ? 'Compare' : 'Сравнить'}">
+                    <i data-lucide="columns-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button onclick="toggleFavorite('${item.id}', event)" class="w-7 h-7 rounded-full bg-white/95 flex items-center justify-center shadow-2xs" title="${en ? 'Favorite' : 'В избранное'}">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'text-rose-500 fill-rose-500' : 'text-slate-500'}"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="relative flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-medium">
+                  ${item.category} • ${item.marketType}
+                </span>
+                ${vdi >= 7 ? `
+                  <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">
+                    -${vdi.toFixed(1)}% VDI
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-4">
+              <h3 class="font-display font-bold text-sm text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-1 mb-1">
+                ${getTitle(item)}
+              </h3>
+              <p class="text-xs text-slate-500 flex items-center gap-1 mb-3">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                <span class="truncate">${item.address}</span>
+              </p>
+
+              <div class="grid grid-cols-3 gap-2 py-2 px-2.5 rounded-lg bg-slate-50 border border-slate-100 text-center text-xs">
+                <div>
+                  <span class="block text-[10px] text-slate-400">${en ? 'Rooms' : 'Комнаты'}</span>
+                  <span class="font-semibold text-slate-800">${item.rooms}</span>
+                </div>
+                <div class="border-x border-slate-200/80">
+                  <span class="block text-[10px] text-slate-400">${en ? 'Area' : 'Площадь'}</span>
+                  <span class="font-semibold text-slate-800">${item.area} m²</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400">${en ? 'Floor' : 'Этаж'}</span>
+                  <span class="font-semibold text-slate-800">${item.floor}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/40 flex items-center justify-between">
+            <div>
+              <span class="block text-[10px] text-slate-400">${isRent ? (en ? 'Monthly Rent' : 'Аренда / мес') : (en ? 'Asking Price' : 'Цена')}</span>
+              <span class="font-display font-bold text-base text-slate-900">${formatPrice(item.askingPrice, false, isRent)}</span>
+            </div>
+            <div class="text-right">
+              ${!isRent ? `
+                <span class="block text-[10px] text-slate-400">${en ? 'Yield' : 'Доходность'} ${grossYield.toFixed(1)}%</span>
+                <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs">
+                  ${formatSqm(pricePerSqm)}
+                </span>
+              ` : `
+                <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 font-bold text-xs">
+                  ${en ? 'For Rent' : 'Аренда'}
+                </span>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 1: HOMEPAGE (Buy/Rent/Sell, Popular, Recommended, Districts)
+    // =========================================================================
+    function executeHomeSearch(e) {
+      e.preventDefault();
+      state.searchFilters.dealMode = state.homeDealMode;
+      state.searchFilters.category = state.homeCategory;
+      if (state.homeQuery.trim()) {
+        const q = state.homeQuery.toLowerCase();
+        const foundDistrict = ['Sabail', 'Nasimi', 'Narimanov', 'Yasamal', 'Khatai', 'Binagadi'].find(d => q.includes(d.toLowerCase()));
+        if (foundDistrict) state.searchFilters.district = foundDistrict;
+      }
+      navigateTo('search');
+    }
+
+    function renderHomeScreen() {
+      const en = state.lang === 'en';
+      const featured = LISTINGS.filter(l => l.featured).slice(0, 3);
+      const newest = [...LISTINGS].sort((a, b) => a.addedOrder - b.addedOrder).slice(0, 3);
+      const topDistricts = ['Sabail', 'Nasimi', 'Narimanov', 'Yasamal', 'Khatai', 'Binagadi'];
+
+      return `
+        <!-- Hero Search Banner -->
+        <div class="relative rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white p-6 sm:p-8 overflow-hidden shadow-md">
+          <div class="relative z-10 max-w-3xl space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>${en ? 'AI-Powered Baku Real Estate Ecosystem' : 'Экосистема недвижимости Баку на базе AI'}</span>
+            </div>
+
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+              ${en ? 'Find, Value & Invest in Baku Real Estate with ML Precision' : 'Находите, оценивайте и инвестируйте в недвижимость Баку с точностью ML'}
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+              ${en
+                ? 'Explore verified apartments, villas, and commercial properties with instant fair-value estimates, Valuation Discount Index (VDI), and rental yield projections.'
+                : 'Проверенные квартиры, виллы и коммерческая недвижимость с мгновенной AI-оценкой справедливой цены, индексом скидки VDI и расчётом доходности.'}
+            </p>
+
+            <!-- Buy / Rent / Sell Switcher Tabs -->
+            <div class="pt-2">
+              <div class="inline-flex rounded-t-xl bg-slate-800/90 p-1 text-xs font-semibold border-t border-x border-slate-700">
+                <button onclick="state.homeDealMode='buy'; renderCurrentScreen()" class="px-4 py-1.5 rounded-lg transition-all ${state.homeDealMode === 'buy' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white'}">
+                  ${en ? 'Buy' : 'Купить'}
+                </button>
+                <button onclick="state.homeDealMode='rent'; renderCurrentScreen()" class="px-4 py-1.5 rounded-lg transition-all ${state.homeDealMode === 'rent' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white'}">
+                  ${en ? 'Rent' : 'Арендовать'}
+                </button>
+                <button onclick="navigateTo('add')" class="px-4 py-1.5 rounded-lg text-slate-300 hover:text-emerald-300 transition-all">
+                  ${en ? 'Sell / List Property →' : 'Продать / Сдать →'}
+                </button>
+              </div>
+
+              <!-- Search Bar -->
+              <form onsubmit="executeHomeSearch(event)" class="bg-white rounded-b-xl rounded-tr-xl p-2.5 flex flex-col sm:flex-row gap-2 text-slate-800 shadow-lg">
+                <select onchange="state.homeCategory=this.value" class="rounded-lg bg-slate-100 px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none">
+                  <option value="All">${en ? 'All Property Types' : 'Все типы недвижимости'}</option>
+                  <option value="Apartment">${en ? 'Apartments' : 'Квартиры'}</option>
+                  <option value="House/Villa">${en ? 'Houses & Villas' : 'Дома и виллы'}</option>
+                  <option value="Commercial">${en ? 'Commercial' : 'Коммерческая'}</option>
+                </select>
+                <input type="text" oninput="state.homeQuery=this.value" placeholder="${en ? 'Search by district (Yasamal, Sabail, Narimanov) or metro...' : 'Район (Ясамал, Сабаил, Нариманов) или станция метро...'}" class="flex-1 px-3 py-2 text-xs focus:outline-none" />
+                <button type="submit" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                  <span>${en ? 'Search Properties' : 'Найти объекты'}</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform AI Advantages Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="navigateTo('valuation')" class="bg-white rounded-xl border border-slate-200/90 p-4 card-shadow hover:border-emerald-400 cursor-pointer transition-smooth">
+            <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2.5">
+              <i data-lucide="calculator" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xs text-slate-900">${en ? 'Instant AI Valuation' : 'Мгновенная AI-оценка'}</h3>
+            <p class="text-[11px] text-slate-500 mt-1">${en ? 'ML regression models estimate fair market price in seconds.' : 'ML-модели рассчитывают справедливую рыночную цену за секунды.'}</p>
+          </div>
+
+          <div onclick="navigateTo('dealfinder')" class="bg-white rounded-xl border border-slate-200/90 p-4 card-shadow hover:border-emerald-400 cursor-pointer transition-smooth">
+            <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center mb-2.5">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xs text-slate-900">${en ? 'VDI Deal Finder' : 'Поиск недооценённых сделок'}</h3>
+            <p class="text-[11px] text-slate-500 mt-1">${en ? 'Spot apartments priced 8–15% below Baku district averages.' : 'Находите квартиры на 8–15% дешевле среднерыночной оценки.'}</p>
+          </div>
+
+          <div onclick="toggleAiDrawer(true)" class="bg-white rounded-xl border border-slate-200/90 p-4 card-shadow hover:border-emerald-400 cursor-pointer transition-smooth">
+            <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2.5">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xs text-slate-900">${en ? '24/7 AI Property Agent' : 'AI-Агент подбора 24/7'}</h3>
+            <p class="text-[11px] text-slate-500 mt-1">${en ? 'Ask in natural language and get curated Baku matches.' : 'Опишите запрос своими словами и получите готовые варианты.'}</p>
+          </div>
+
+          <div onclick="navigateTo('forecasting')" class="bg-white rounded-xl border border-slate-200/90 p-4 card-shadow hover:border-emerald-400 cursor-pointer transition-smooth">
+            <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-2.5">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xs text-slate-900">${en ? 'Yield & Price Forecasting' : 'Прогноз цен и аренды'}</h3>
+            <p class="text-[11px] text-slate-500 mt-1">${en ? '12-month capital appreciation and rental ROI analytics.' : 'Прогноз роста стоимости и расчёт арендной доходности.'}</p>
+          </div>
+        </div>
+
+        <!-- Recommended & Popular Listings -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">${en ? 'Recommended & High-VDI Offers' : 'Рекомендуемые и выгодные предложения'}</h2>
+              <p class="text-xs text-slate-500">${en ? 'Verified listings with strong ML valuation upside' : 'Проверенные объекты с высоким потенциалом стоимости'}</p>
+            </div>
+            <button onclick="navigateTo('search')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+              ${en ? 'View all listings →' : 'Все объявления →'}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${featured.map(renderPropertyCard).join('')}
+          </div>
+        </div>
+
+        <!-- Popular Baku Districts -->
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-display font-bold text-sm text-slate-900">${en ? 'Popular Baku Districts' : 'Популярные районы Баку'}</h2>
+              <p class="text-xs text-slate-500">${en ? 'Click any district to explore active inventory and median price/m²' : 'Нажмите на район для просмотра объектов и средней цены за м²'}</p>
+            </div>
+            <button onclick="navigateTo('analytics')" class="text-xs font-semibold text-emerald-600 hover:underline">
+              ${en ? 'District Analytics →' : 'Аналитика районов →'}
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            ${topDistricts.map(d => {
+              const info = DISTRICTS_DATA[d];
+              return `
+                <button onclick="state.searchFilters.district='${d}'; navigateTo('search')" class="p-3.5 rounded-xl border border-slate-200/80 hover:border-emerald-500 bg-slate-50/50 hover:bg-emerald-50/40 text-left transition-smooth">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-display font-bold text-xs text-slate-900">${d}</span>
+                    <span class="text-[10px] font-bold text-emerald-600">+${info.yoy}%</span>
+                  </div>
+                  <div class="font-bold text-sm text-slate-800">${formatSqm(info.medianSqm)}</div>
+                  <div class="text-[11px] text-slate-400 mt-1">${info.listings.toLocaleString()} ${en ? 'listings' : 'объектов'}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Newest Listings -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">${en ? 'Newest Listings in Baku' : 'Новые объявления в Баку'}</h2>
+              <p class="text-xs text-slate-500">${en ? 'Freshly verified properties added today' : 'Свежие проверенные объекты, добавленные сегодня'}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${newest.map(renderPropertyCard).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 2: PROPERTY SEARCH & INTERACTIVE BAKU MAP
+    // =========================================================================
+    function updateSearchFilter(key, val) {
+      state.searchFilters[key] = val;
+      renderCurrentScreen();
+    }
+
+    function renderSearchScreen() {
+      const en = state.lang === 'en';
+      const f = state.searchFilters;
+      const mult = state.currency === 'AZN' ? 1 : 1.7;
+
+      let filtered = LISTINGS.filter(item => {
+        if (f.dealMode !== 'all' && item.dealMode !== f.dealMode) return false;
+        if (f.category !== 'All' && item.category !== f.category) return false;
+        if (f.district !== 'All' && item.district !== f.district) return false;
+        if (f.marketType !== 'All' && item.marketType !== f.marketType) return false;
+        if (f.rooms !== 'All') {
+          if (f.rooms === '4+' && item.rooms < 4) return false;
+          if (f.rooms !== '4+' && item.rooms !== Number(f.rooms)) return false;
+        }
+        if (f.minPrice !== '' && item.askingPrice < Number(f.minPrice) * mult) return false;
+        if (f.maxPrice !== '' && item.askingPrice > Number(f.maxPrice) * mult) return false;
+        if (f.minArea !== '' && item.area < Number(f.minArea)) return false;
+        if (f.maxArea !== '' && item.area > Number(f.maxArea)) return false;
+        return true;
+      });
+
+      if (f.sortBy === 'priceAsc') filtered.sort((a, b) => a.askingPrice - b.askingPrice);
+      if (f.sortBy === 'priceDesc') filtered.sort((a, b) => b.askingPrice - a.askingPrice);
+      if (f.sortBy === 'newest') filtered.sort((a, b) => a.addedOrder - b.addedOrder);
+      if (f.sortBy === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+      return `
+        <!-- Multi-Criteria Filter Panel -->
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
+                <button onclick="updateSearchFilter('dealMode', 'buy')" class="px-3 py-1 rounded-md ${f.dealMode === 'buy' ? 'bg-emerald-600 text-white' : 'text-slate-600'}">${en ? 'Buy' : 'Купить'}</button>
+                <button onclick="updateSearchFilter('dealMode', 'rent')" class="px-3 py-1 rounded-md ${f.dealMode === 'rent' ? 'bg-emerald-600 text-white' : 'text-slate-600'}">${en ? 'Rent' : 'Аренда'}</button>
+                <button onclick="updateSearchFilter('dealMode', 'all')" class="px-3 py-1 rounded-md ${f.dealMode === 'all' ? 'bg-emerald-600 text-white' : 'text-slate-600'}">${en ? 'All' : 'Все'}</button>
+              </div>
+              <span class="text-xs font-bold text-slate-800 ml-2">${filtered.length} ${en ? 'properties found' : 'объектов найдено'}</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="updateSearchFilter('showMap', !f.showMap)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold ${f.showMap ? 'bg-slate-900 text-white' : 'bg-white text-slate-700'} inline-flex items-center gap-1.5">
+                <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                <span>${f.showMap ? (en ? 'Hide Map' : 'Скрыть карту') : (en ? 'Show Map' : 'Показать карту')}</span>
+              </button>
+              <button onclick="state.searchFilters={dealMode:'buy',category:'All',district:'All',minPrice:'',maxPrice:'',minArea:'',maxArea:'',rooms:'All',marketType:'All',sortBy:'featured',showMap:true}; renderCurrentScreen()" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-emerald-600">
+                ${en ? 'Reset' : 'Сброс'}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+            <!-- Property Category -->
+            <div>
+              <label class="block font-medium text-slate-500 mb-1">${en ? 'Category' : 'Тип объекта'}</label>
+              <select onchange="updateSearchFilter('category', this.value)" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 font-medium">
+                <option value="All" ${f.category === 'All' ? 'selected' : ''}>${en ? 'All Categories' : 'Все категории'}</option>
+                <option value="Apartment" ${f.category === 'Apartment' ? 'selected' : ''}>${en ? 'Apartments' : 'Квартиры'}</option>
+                <option value="House/Villa" ${f.category === 'House/Villa' ? 'selected' : ''}>${en ? 'Houses & Villas' : 'Дома / Виллы'}</option>
+                <option value="Commercial" ${f.category === 'Commercial' ? 'selected' : ''}>${en ? 'Commercial' : 'Коммерция'}</option>
+              </select>
+            </div>
+
+            <!-- District -->
+            <div>
+              <label class="block font-medium text-slate-500 mb-1">${en ? 'District' : 'Район Баку'}</label>
+              <select onchange="updateSearchFilter('district', this.value)" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 font-medium">
+                <option value="All" ${f.district === 'All' ? 'selected' : ''}>${en ? 'All Districts' : 'Все районы'}</option>
+                ${['Sabail', 'Yasamal', 'Narimanov', 'Khatai', 'Nasimi'].map(d => `<option value="${d}" ${f.district === d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- Price Range -->
+            <div>
+              <label class="block font-medium text-slate-500 mb-1">${en ? 'Price' : 'Цена'} (${state.currency})</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <input type="number" placeholder="${en ? 'Min' : 'От'}" value="${f.minPrice}" onchange="updateSearchFilter('minPrice', this.value)" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-2" />
+                <input type="number" placeholder="${en ? 'Max' : 'До'}" value="${f.maxPrice}" onchange="updateSearchFilter('maxPrice', this.value)" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-2" />
+              </div>
+            </div>
+
+            <!-- Area -->
+            <div>
+              <label class="block font-medium text-slate-500 mb-1">${en ? 'Area (m²)' : 'Площадь (м²)'}</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <input type="number" placeholder="${en ? 'Min' : 'От'}" value="${f.minArea}" onchange="updateSearchFilter('minArea', this.value)" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-2" />
+                <input type="number" placeholder="${en ? 'Max' : 'До'}" value="${f.maxArea}" onchange="updateSearchFilter('maxArea', this.value)" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-2" />
+              </div>
+            </div>
+
+            <!-- Rooms -->
+            <div>
+              <label class="block font-medium text-slate-500 mb-1">${en ? 'Rooms' : 'Комнаты'}</label>
+              <div class="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-lg">
+                ${['All', '1', '2', '3', '4+'].map(r => `
+                  <button onclick="updateSearchFilter('rooms', '${r}')" class="py-1 rounded font-semibold ${f.rooms === r ? 'bg-emerald-600 text-white' : 'text-slate-600'}">${r}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Market & Sort -->
+            <div>
+              <label class="block font-medium text-slate-500 mb-1">${en ? 'Sort & Market' : 'Сортировка'}</label>
+              <select onchange="updateSearchFilter('sortBy', this.value)" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 font-medium">
+                <option value="featured" ${f.sortBy === 'featured' ? 'selected' : ''}>${en ? 'Recommended' : 'По рейтингу AI'}</option>
+                <option value="priceAsc" ${f.sortBy === 'priceAsc' ? 'selected' : ''}>${en ? 'Price: Low to High' : 'Цена: по возрастанию'}</option>
+                <option value="priceDesc" ${f.sortBy === 'priceDesc' ? 'selected' : ''}>${en ? 'Price: High to Low' : 'Цена: по убыванию'}</option>
+                <option value="newest" ${f.sortBy === 'newest' ? 'selected' : ''}>${en ? 'Newest First' : 'Сначала новые'}</option>
+                <option value="rating" ${f.sortBy === 'rating' ? 'selected' : ''}>${en ? 'Highest Rating' : 'Высокий рейтинг'}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- New Build vs Secondary quick pills -->
+          <div class="flex items-center gap-2 pt-1 text-xs">
+            <span class="text-slate-400">${en ? 'Building:' : 'Рынок:'}</span>
+            ${['All', 'New Build', 'Secondary'].map(m => `
+              <button onclick="updateSearchFilter('marketType', '${m}')" class="px-2.5 py-1 rounded-full border font-medium ${f.marketType === m ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-600'}">
+                ${m === 'All' ? (en ? 'All' : 'Все') : (m === 'New Build' ? (en ? 'New Build' : 'Новостройка') : (en ? 'Secondary' : 'Вторичный'))}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Interactive Baku Map Search View -->
+        ${f.showMap ? `
+          <div class="bg-white rounded-xl border border-slate-200/90 p-4 card-shadow">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-2 text-xs">
+                <i data-lucide="map-pinned" class="w-4 h-4 text-emerald-600"></i>
+                <span class="font-display font-bold text-slate-900">${en ? 'Interactive Baku Map Search' : 'Интерактивная карта объектов Баку'}</span>
+                <span class="text-slate-400 hidden sm:inline">• ${en ? 'Click any price pin to inspect property' : 'Нажмите на метку цены для просмотра'}</span>
+              </div>
+              <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${filtered.length} ${en ? 'pins active' : 'меток на карте'}</span>
+            </div>
+
+            <div class="relative h-64 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden">
+              <!-- Stylized Baku Bay & Metro Line Map SVG -->
+              <svg class="w-full h-full" viewBox="0 0 800 300" preserveAspectRatio="none">
+                <rect width="800" height="300" fill="#f1f5f9" />
+                <!-- Caspian Sea Bay -->
+                <path d="M 480,300 Q 520,210 640,185 T 800,130 L 800,300 Z" fill="#bae6fd" opacity="0.65" />
+                <text x="670" y="255" fill="#0369a1" font-size="12" font-weight="700" opacity="0.7">CASPIAN SEA BAY</text>
+                <!-- Roads & Metro Arteries -->
+                <path d="M 120,170 L 340,150 L 450,165 L 620,160" stroke="#cbd5e1" stroke-width="5" fill="none" />
+                <path d="M 340,150 L 430,85 L 550,65" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6,4" fill="none" />
+                <text x="240" y="135" fill="#64748b" font-size="10" font-weight="600">YASAMAL</text>
+                <text x="415" y="75" fill="#64748b" font-size="10" font-weight="600">NARIMANOV</text>
+                <text x="405" y="185" fill="#64748b" font-size="10" font-weight="600">NASIMI / 28 MAY</text>
+                <text x="585" y="145" fill="#64748b" font-size="10" font-weight="600">WHITE CITY / KHATAI</text>
+                <text x="455" y="220" fill="#64748b" font-size="10" font-weight="600">SABAIL</text>
+              </svg>
+
+              <!-- Interactive Property Price Pins -->
+              ${filtered.map(item => `
+                <button onclick="openListingDetails('${item.id}')" style="left: ${item.mapX}%; top: ${item.mapY}%" class="absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-slate-900 hover:bg-emerald-600 text-white text-[11px] font-bold shadow-md border-2 border-white transition-transform hover:scale-110 z-10">
+                  ${formatPrice(item.askingPrice, true, item.dealMode === 'rent')}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Results Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          ${filtered.map(renderPropertyCard).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 3: PROPERTY DETAILS (360° Tour, ML Valuation, Mortgage & Yield, Booking)
+    // =========================================================================
+    function bookPropertyViewing(e) {
+      e.preventDefault();
+      const date = document.getElementById('vw-date').value;
+      const time = document.getElementById('vw-time').value;
+      const item = LISTINGS.find(l => l.id === state.selectedListingId) || LISTINGS[0];
+      state.scheduledViewings.unshift({
+        id: 'vw-' + Date.now(),
+        listingId: item.id,
+        date,
+        time,
+        status: state.lang === 'en' ? 'Confirmed' : 'Подтверждён',
+        agent: item.agent.name
+      });
+      showToast(state.lang === 'en' ? `Viewing scheduled for ${date} at ${time}` : `Просмотр запланирован на ${date} в ${time}`);
+    }
+
+    function renderDetailsScreen() {
+      const en = state.lang === 'en';
+      const item = LISTINGS.find(l => l.id === state.selectedListingId) || LISTINGS[0];
+      const { pricePerSqm, estPerSqm, vdi, grossYield } = getListingMetrics(item);
+      const isFav = state.favorites.has(item.id);
+      const isAlert = state.priceAlerts.has(item.id);
+      const isRent = item.dealMode === 'rent';
+
+      // Mortgage Calculation
+      const loanAmount = item.askingPrice * (1 - state.mortgageDownPct / 100);
+      const monthlyRate = (state.mortgageRate / 100) / 12;
+      const months = state.mortgageYears * 12;
+      const monthlyPayment = Math.round(loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1));
+
+      const comparables = LISTINGS.filter(l => l.id !== item.id && l.dealMode === item.dealMode).slice(0, 3);
+      const photoLabels = en
+        ? ['Living Room & Panorama', 'Modern Kitchen', 'Master Bedroom', 'Floorplan Blueprint']
+        : ['Гостиная и панорама', 'Современная кухня', 'Главная спальня', 'Планировка квартиры'];
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="navigateTo('search')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-600">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>${en ? 'Back to Search' : 'Назад к поиску'}</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button onclick="state.priceAlerts.has('${item.id}') ? state.priceAlerts.delete('${item.id}') : state.priceAlerts.add('${item.id}'); showToast('${en ? 'Price alert updated' : 'Уведомление о цене обновлено'}'); renderCurrentScreen()" class="px-3 py-1.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 ${isAlert ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-700'}">
+              <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+              <span>${isAlert ? (en ? 'Price Alert Active' : 'Слежение за ценой вкл.') : (en ? 'Price Alert' : 'Следить за ценой')}</span>
+            </button>
+            <button onclick="toggleFavorite('${item.id}')" class="px-3 py-1.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 ${isFav ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-white border-slate-200 text-slate-700'}">
+              <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'fill-rose-500 text-rose-500' : ''}"></i>
+              <span>${isFav ? (en ? 'Saved' : 'В избранном') : (en ? 'Save' : 'Сохранить')}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery + 360 Virtual Tour & Key Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Photo & 360 Tour Viewer -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200/90 p-4 card-shadow space-y-3">
+            <div class="relative h-64 sm:h-72 rounded-xl bg-gradient-to-br ${item.gradient} border border-slate-200/70 flex flex-col justify-between p-4 overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/85 text-white text-xs font-semibold">
+                  ${state.tour360Active ? (en ? '360° Interactive Virtual Tour Mode' : 'Интерактивный 360° тур') : photoLabels[state.activePhotoIdx]}
+                </span>
+                <button onclick="state.tour360Active=!state.tour360Active; renderCurrentScreen()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm inline-flex items-center gap-1.5">
+                  <i data-lucide="compass" class="w-4 h-4"></i>
+                  <span>${state.tour360Active ? (en ? 'Exit 360°' : 'Выйти из 360°') : (en ? '360° Virtual Tour' : '360° Тур')}</span>
+                </button>
+              </div>
+
+              <!-- Center Architectural Preview -->
+              <div class="text-center my-auto z-10">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/90 text-emerald-700 shadow-sm mb-2">
+                  <i data-lucide="${state.tour360Active ? 'orbit' : 'building-2'}" class="w-7 h-7"></i>
+                </div>
+                <p class="text-xs font-semibold text-slate-800 bg-white/85 backdrop-blur-xs px-3 py-1 rounded-full inline-block">
+                  ${item.complex} • ${item.district} • ${item.area} m²
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-slate-700 font-medium z-10">
+                <span>${item.metro}</span>
+                <span>${item.hasKupcha ? (en ? '✓ Title Deed (Kupcha)' : '✓ Купчая (Выписка)') : ''}</span>
+              </div>
+            </div>
+
+            <!-- Thumbnails -->
+            <div class="grid grid-cols-4 gap-2">
+              ${photoLabels.map((lbl, idx) => `
+                <button onclick="state.tour360Active=false; state.activePhotoIdx=${idx}; renderCurrentScreen()" class="p-2 rounded-lg border text-[11px] font-medium truncate ${!state.tour360Active && state.activePhotoIdx === idx ? 'border-emerald-600 bg-emerald-50 text-emerald-800 font-bold' : 'border-slate-200 bg-slate-50 text-slate-600'}">
+                  ${lbl}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Price, AI Valuation & Agent Contact -->
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200/90 p-5 card-shadow flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">${item.district}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">${item.category} • ${item.renovation}</span>
+              </div>
+              <h2 class="font-display font-bold text-lg text-slate-900 leading-snug">${getTitle(item)}</h2>
+              <p class="text-xs text-slate-500 mt-1">${item.address}</p>
+
+              <!-- Price Box -->
+              <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] text-slate-500 block">${isRent ? (en ? 'Monthly Rent' : 'Аренда в месяц') : (en ? 'Asking Price' : 'Цена продавца')}</span>
+                  <span class="font-display font-extrabold text-2xl text-slate-900">${formatPrice(item.askingPrice, false, isRent)}</span>
+                  ${!isRent ? `<span class="block text-xs font-semibold text-slate-600">${formatSqm(pricePerSqm)}</span>` : ''}
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] text-emerald-700 font-semibold block">${en ? 'ML Fair Estimate' : 'AI Оценка рынка'}</span>
+                  <span class="font-display font-bold text-lg text-emerald-700">${formatPrice(item.estimatedPrice, false, isRent)}</span>
+                  <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${vdi >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                    ${vdi >= 0 ? `-${vdi.toFixed(1)}% ${en ? 'Below Market' : 'Ниже рынка'}` : `+${Math.abs(vdi).toFixed(1)}% ${en ? 'Above Market' : 'Выше рынка'}`}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Specs -->
+              <div class="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="text-slate-400 block text-[10px]">${en ? 'Rooms' : 'Комнаты'}</span>
+                  <strong class="text-slate-900">${item.rooms}</strong>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="text-slate-400 block text-[10px]">${en ? 'Area' : 'Площадь'}</span>
+                  <strong class="text-slate-900">${item.area} m²</strong>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <span class="text-slate-400 block text-[10px]">${en ? 'Floor' : 'Этаж'}</span>
+                  <strong class="text-slate-900">${item.floor}</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Agent / Owner Card -->
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-xs text-slate-900">${item.agent.name}</div>
+                <div class="text-[11px] text-slate-500">${item.agent.role}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="showToast('${item.agent.phone}')" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1">
+                  <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                  <span>${en ? 'Call' : 'Позвонить'}</span>
+                </button>
+                <button onclick="navigateTo('dashboard'); state.dashboardTab='messages'; renderCurrentScreen()" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-800">
+                  ${en ? 'Message' : 'Чат'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description, Neighborhood Insights & Viewing Booking -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200/90 p-5 card-shadow space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-sm text-slate-900 mb-1.5">${en ? 'Property Description' : 'Описание объекта'}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${item.description}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+              <h4 class="font-display font-bold text-xs text-slate-900 mb-2">${en ? 'Neighborhood Insights & Infrastructure' : 'Инфраструктура и район поблизости'}</h4>
+              <div class="flex flex-wrap gap-2">
+                ${item.infra.map(inf => `
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-700 inline-flex items-center gap-1.5">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    ${inf}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Schedule Viewing Form -->
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200/90 p-5 card-shadow">
+            <h3 class="font-display font-bold text-sm text-slate-900 mb-1">${en ? 'Schedule an In-Person or Video Viewing' : 'Запись на просмотр объекта'}</h3>
+            <p class="text-xs text-slate-500 mb-3">${en ? 'Select a convenient date and time with the verified agent' : 'Выберите удобную дату и время с проверенным агентом'}</p>
+
+            <form onsubmit="bookPropertyViewing(event)" class="space-y-3 text-xs">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-medium text-slate-600 mb-1">${en ? 'Date' : 'Дата'}</label>
+                  <input id="vw-date" type="date" value="2026-12-18" required class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2" />
+                </div>
+                <div>
+                  <label class="block font-medium text-slate-600 mb-1">${en ? 'Time' : 'Время'}</label>
+                  <select id="vw-time" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                    <option value="11:00">11:00</option>
+                    <option value="14:30" selected>14:30</option>
+                    <option value="17:30">17:30</option>
+                    <option value="19:00">19:00</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white font-semibold transition-colors">
+                ${en ? 'Confirm Viewing Appointment' : 'Подтвердить запись на просмотр'}
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Mortgage & Rental Yield Calculators (for Buy listings) -->
+        ${!isRent ? `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Mortgage Calculator -->
+            <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm text-slate-900">${en ? 'Azerbaijan Mortgage Calculator' : 'Ипотечный калькулятор (Азербайджан)'}</h3>
+                <div class="flex gap-1 text-[11px] font-semibold">
+                  <button onclick="state.mortgageRate=4; renderCurrentScreen()" class="px-2 py-0.5 rounded ${state.mortgageRate === 4 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">4% Social</button>
+                  <button onclick="state.mortgageRate=8; renderCurrentScreen()" class="px-2 py-0.5 rounded ${state.mortgageRate === 8 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">8% Standard</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1"><span>${en ? 'Down Payment' : 'Первоначальный взнос'}</span><strong>${state.mortgageDownPct}%</strong></div>
+                  <input type="range" min="15" max="70" step="5" value="${state.mortgageDownPct}" oninput="state.mortgageDownPct=Number(this.value); renderCurrentScreen()" class="w-full accent-emerald-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>${en ? 'Term' : 'Срок кредита'}</span><strong>${state.mortgageYears} ${en ? 'yrs' : 'лет'}</strong></div>
+                  <input type="range" min="5" max="25" step="5" value="${state.mortgageYears}" oninput="state.mortgageYears=Number(this.value); renderCurrentScreen()" class="w-full accent-emerald-600" />
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] text-slate-500 block">${en ? 'Estimated Monthly Payment' : 'Ежемесячный платёж'}</span>
+                  <span class="font-display font-extrabold text-xl text-slate-900">${formatPrice(monthlyPayment)}<span class="text-xs font-normal text-slate-500">/${en ? 'mo' : 'мес'}</span></span>
+                </div>
+                <div class="text-right text-xs text-slate-500">
+                  <div>${en ? 'Loan' : 'Сумма кредита'}: <strong class="text-slate-800">${formatPrice(Math.round(loanAmount))}</strong></div>
+                  <div>${en ? 'Rate' : 'Ставка'}: <strong class="text-emerald-700">${state.mortgageRate}%</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rental Yield Calculator -->
+            <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-900">${en ? 'AI Rental Yield & ROI Estimator' : 'Калькулятор арендной доходности'}</h3>
+                <p class="text-xs text-slate-500">${en ? 'Projected long-term rental income based on comparable leases in ' + item.district : 'Прогноз дохода от долгосрочной аренды в районе ' + item.district}</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                  <span class="block text-[10px] font-semibold text-emerald-700">${en ? 'Est. Monthly Rent' : 'Аренда / мес'}</span>
+                  <span class="font-display font-bold text-base text-emerald-950">${formatPrice(item.monthlyRentEst)}</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="block text-[10px] font-semibold text-slate-500">${en ? 'Annual Income' : 'Доход в год'}</span>
+                  <span class="font-display font-bold text-base text-slate-900">${formatPrice(item.monthlyRentEst * 12)}</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900 text-white">
+                  <span class="block text-[10px] text-emerald-300">${en ? 'Gross Yield' : 'Доходность'}</span>
+                  <span class="font-display font-bold text-base">${grossYield.toFixed(1)}%</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-slate-500">
+                ${en ? `District average gross rental yield in ${item.district} is ${DISTRICTS_DATA[item.district].yieldPct}%.` : `Средняя доходность аренды в районе ${item.district} составляет ${DISTRICTS_DATA[item.district].yieldPct}%.`}
+              </p>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Similar Properties -->
+        <div>
+          <h3 class="font-display font-bold text-sm text-slate-900 mb-3">${en ? 'Similar Comparable Properties' : 'Похожие объекты недвижимости'}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${comparables.map(renderPropertyCard).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 4: USER DASHBOARD (Favorites, History, My Listings, Messages, Viewings, Alerts, Settings)
+    // =========================================================================
+    function renderDashboardScreen() {
+      const en = state.lang === 'en';
+      const tabs = [
+        { id: 'favorites', icon: 'heart', label: en ? `Favorites (${state.favorites.size})` : `Избранное (${state.favorites.size})` },
+        { id: 'history', icon: 'history', label: en ? 'Viewing History' : 'История просмотров' },
+        { id: 'mylistings', icon: 'building-2', label: en ? `My Listings (${state.userListings.length})` : `Мои объявления (${state.userListings.length})` },
+        { id: 'messages', icon: 'message-square', label: en ? `Messages (${state.messages.length})` : `Сообщения (${state.messages.length})` },
+        { id: 'viewings', icon: 'calendar', label: en ? `Scheduled Viewings (${state.scheduledViewings.length})` : `Просмотры (${state.scheduledViewings.length})` },
+        { id: 'alerts', icon: 'bell', label: en ? `Price Alerts (${state.priceAlerts.size})` : `Уведомления (${state.priceAlerts.size})` },
+        { id: 'settings', icon: 'settings', label: en ? 'Profile Settings' : 'Настройки' },
+      ];
+
+      let content = '';
+      if (state.dashboardTab === 'favorites') {
+        const favItems = LISTINGS.filter(l => state.favorites.has(l.id));
+        content = favItems.length
+          ? `<div class="grid grid-cols-1 md:grid-cols-3 gap-5">${favItems.map(renderPropertyCard).join('')}</div>`
+          : `<p class="text-xs text-slate-500 py-8 text-center">${en ? 'No saved properties yet.' : 'В избранном пока нет объектов.'}</p>`;
+      } else if (state.dashboardTab === 'history') {
+        const histItems = state.viewedHistory.map(id => LISTINGS.find(l => l.id === id)).filter(Boolean);
+        content = `<div class="grid grid-cols-1 md:grid-cols-3 gap-5">${histItems.map(renderPropertyCard).join('')}</div>`;
+      } else if (state.dashboardTab === 'mylistings') {
+        content = `
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <h3 class="font-display font-bold text-sm text-slate-900">${en ? 'Published Properties' : 'Ваши опубликованные объявления'}</h3>
+              <button onclick="navigateTo('add')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">+ ${en ? 'New Listing' : 'Добавить объект'}</button>
+            </div>
+            ${state.userListings.map(u => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">${u.status}</span>
+                  <h4 class="font-display font-bold text-sm text-slate-900 mt-1">${u.title}</h4>
+                  <span class="text-slate-500">${u.district} • ${u.rooms}R • ${u.area} m² • ${u.views} views</span>
+                </div>
+                <div class="font-display font-bold text-base text-slate-900">${formatPrice(u.price)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.dashboardTab === 'messages') {
+        content = `
+          <div class="space-y-3">
+            ${state.messages.map(m => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-1 text-xs">
+                <div class="flex justify-between">
+                  <strong class="text-slate-900">${m.sender}</strong>
+                  <span class="text-slate-400">${m.time}</span>
+                </div>
+                <div class="text-[11px] font-semibold text-emerald-700">${m.listing}</div>
+                <p class="text-slate-600 pt-1">${m.text}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.dashboardTab === 'viewings') {
+        content = `
+          <div class="space-y-3">
+            ${state.scheduledViewings.map(v => {
+              const prop = LISTINGS.find(l => l.id === v.listingId) || LISTINGS[0];
+              return `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div>
+                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">${v.status}</span>
+                    <h4 class="font-display font-bold text-sm text-slate-900 mt-1">${getTitle(prop)}</h4>
+                    <span class="text-slate-500">${en ? 'Agent' : 'Агент'}: ${v.agent}</span>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-bold text-slate-900">${v.date} • ${v.time}</div>
+                    <button onclick="openListingDetails('${prop.id}')" class="text-emerald-600 font-semibold hover:underline mt-0.5">${en ? 'Open Property →' : 'Открыть объект →'}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.dashboardTab === 'alerts') {
+        const alertItems = LISTINGS.filter(l => state.priceAlerts.has(l.id));
+        content = `
+          <div class="space-y-3 text-xs">
+            <p class="text-slate-500">${en ? 'Instant notifications when asking price drops or ML fair estimate updates:' : 'Мгновенные уведомления при снижении цены или обновлении AI-оценки:'}</p>
+            ${alertItems.map(a => `
+              <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/50 flex items-center justify-between">
+                <div>
+                  <strong class="text-slate-900">${getTitle(a)}</strong>
+                  <div class="text-slate-600 mt-0.5">${en ? 'Current price' : 'Текущая цена'}: <strong>${formatPrice(a.askingPrice)}</strong></div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">${en ? 'Tracking Active' : 'Активно'}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        content = `
+          <div class="max-w-lg space-y-3 text-xs">
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">${en ? 'Full Name' : 'Имя и фамилия'}</label>
+              <input type="text" value="Fatima Jafarzade" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">Email</label>
+              <input type="email" value="fatima@propertyaz.ai" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">${en ? 'Phone (Azerbaijan)' : 'Телефон'}</label>
+              <input type="text" value="+994 50 555 01 99" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2" />
+            </div>
+            <button onclick="showToast('${en ? 'Profile saved' : 'Настройки сохранены'}')" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold">
+              ${en ? 'Save Changes' : 'Сохранить изменения'}
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow space-y-5">
+          <!-- Sub-navigation Tabs -->
+          <div class="flex flex-wrap gap-2 pb-4 border-b border-slate-100">
+            ${tabs.map(t => `
+              <button onclick="state.dashboardTab='${t.id}'; renderCurrentScreen()" class="px-3 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-smooth ${state.dashboardTab === t.id ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'}">
+                <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+                <span>${t.label}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Active Tab Content -->
+          <div>${content}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 5: ADD PROPERTY (Sell or Rent + Live AI Price Suggestion)
+    // =========================================================================
+    function handlePublishListing(e) {
+      e.preventDefault();
+      const title = document.getElementById('add-title').value;
+      const district = document.getElementById('add-district').value;
+      const area = Number(document.getElementById('add-area').value);
+      const rooms = Number(document.getElementById('add-rooms').value);
+      const price = Number(document.getElementById('add-price').value);
+      const dealMode = document.getElementById('add-mode').value;
+
+      state.userListings.unshift({
+        id: 'usr-' + Date.now(),
+        title,
+        district,
+        area,
+        rooms,
+        price,
+        dealMode,
+        status: state.lang === 'en' ? 'Active • AI Verified' : 'Активно • AI Проверено',
+        views: 1
+      });
+      showToast(state.lang === 'en' ? 'Listing published to PropertyAZ!' : 'Объявление опубликовано!');
+      state.dashboardTab = 'mylistings';
+      navigateTo('dashboard');
+    }
+
+    function renderAddPropertyScreen() {
+      const en = state.lang === 'en';
+      return `
+        <div class="max-w-3xl mx-auto bg-white rounded-xl border border-slate-200/90 p-6 card-shadow">
+          <div class="mb-5 pb-4 border-b border-slate-100">
+            <h2 class="font-display font-bold text-base text-slate-900">${en ? 'Publish New Property Listing' : 'Разместить новое объявление'}</h2>
+            <p class="text-xs text-slate-500">${en ? 'Complete property details below. Our ML engine automatically benchmarks your asking price.' : 'Заполните параметры недвижимости. AI автоматически сверит цену с рынком Баку.'}</p>
+          </div>
+
+          <form onsubmit="handlePublishListing(event)" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Listing Type' : 'Цель'}</label>
+                <select id="add-mode" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
+                  <option value="buy">${en ? 'Sell Property' : 'Продать'}</option>
+                  <option value="rent">${en ? 'Rent Out' : 'Сдать в аренду'}</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Category' : 'Категория'}</label>
+                <select class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
+                  <option>Apartment</option>
+                  <option>House / Villa</option>
+                  <option>Commercial</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'District' : 'Район'}</label>
+                <select id="add-district" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
+                  ${['Yasamal', 'Sabail', 'Nasimi', 'Narimanov', 'Khatai', 'Binagadi'].map(d => `<option value="${d}">${d}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">${en ? 'Listing Headline' : 'Заголовок объявления'}</label>
+              <input id="add-title" type="text" required placeholder="${en ? 'e.g. Renovated 3-Room Apartment near Ganjlik Metro' : 'Например: 3-комнатная квартира с ремонтом у м. Гянджлик'}" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Rooms' : 'Комнат'}</label>
+                <input id="add-rooms" type="number" min="1" max="10" value="3" required class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Area (m²)' : 'Площадь (м²)'}</label>
+                <input id="add-area" type="number" min="20" max="1000" value="95" required class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Asking Price (AZN)' : 'Цена (AZN)'}</label>
+                <input id="add-price" type="number" min="100" value="210000" required class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5" />
+              </div>
+            </div>
+
+            <!-- Photo & 360 Upload Dropzone -->
+            <div class="p-5 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 text-center">
+              <i data-lucide="upload-cloud" class="w-7 h-7 text-emerald-600 mx-auto mb-1.5"></i>
+              <div class="font-semibold text-slate-800">${en ? 'Drag & drop property photos, video tour, or 360° panorama' : 'Загрузите фотографии, видеообзор или 360° панораму'}</div>
+              <span class="text-[11px] text-slate-400">JPG, PNG, MP4 up to 50MB</span>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button type="button" onclick="navigateTo('valuation')" class="px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 font-semibold">
+                ${en ? 'Check AI Fair Price First' : 'Проверить цену через AI'}
+              </button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+                ${en ? 'Publish Listing' : 'Опубликовать объявление'}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 6: ABOUT US
+    // =========================================================================
+    function renderAboutScreen() {
+      const en = state.lang === 'en';
+      return `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 card-shadow space-y-3">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">PropertyAZ.ai</span>
+            <h2 class="font-display font-extrabold text-2xl text-slate-900">
+              ${en ? 'Bringing Institutional-Grade AI & Transparency to Baku Real Estate' : 'Прозрачность и институциональный AI на рынке недвижимости Баку'}
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              ${en
+                ? 'PropertyAZ.ai combines a full-service residential and commercial real estate marketplace with machine-learning valuation models, Valuation Discount Index (VDI) deal screening, and district-level forecasting across Baku.'
+                : 'PropertyAZ.ai объединяет современный маркетплейс недвижимости с ML-моделями оценки стоимости, поиском недооценённых объектов (VDI) и прогнозированием цен по районам Баку.'}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-2">1</div>
+              <h3 class="font-display font-bold text-sm text-slate-900 mb-1">${en ? 'Verified Data Ingestion' : 'Сбор и верификация данных'}</h3>
+              <p class="text-slate-500">${en ? 'Daily deduplication and verification of 14,800+ active listings across all Baku districts.' : 'Ежедневная очистка от дубликатов и проверка более 14 800 активных объявлений Баку.'}</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-2">2</div>
+              <h3 class="font-display font-bold text-sm text-slate-900 mb-1">${en ? 'ML Fair-Value Modeling' : 'ML-оценка справедливой цены'}</h3>
+              <p class="text-slate-500">${en ? 'Gradient boosting models benchmark every property by district, metro proximity, renovation, and floor.' : 'Модели машинного обучения оценивают каждый объект по району, метро, ремонту и этажности.'}</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-2">3</div>
+              <h3 class="font-display font-bold text-sm text-slate-900 mb-1">${en ? 'Actionable Investor Tools' : 'Инструменты для покупателя'}</h3>
+              <p class="text-slate-500">${en ? 'Mortgage calculators, rental yield estimators, 360° virtual tours, and direct agent booking.' : 'Ипотечный калькулятор, расчёт доходности аренды, 360° туры и запись на просмотр.'}</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div>
+              <h3 class="font-display font-bold text-sm text-slate-900">${en ? 'Headquarters & Partners' : 'Офис и партнёры в Баку'}</h3>
+              <p class="text-slate-500 mt-0.5">8 November Ave, Baku White City Office Building • info@propertyaz.ai • +994 12 404 88 00</p>
+            </div>
+            <div class="flex flex-wrap gap-2 font-semibold text-slate-600">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100">Azerbaijan Mortgage Fund</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100">PASHA Real Estate</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100">Baku White City</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 7 (NEW AI FEATURE): AI PROPERTY VALUATION CALCULATOR
+    // =========================================================================
+    function renderValuationScreen() {
+      const en = state.lang === 'en';
+      const v = state.valForm;
+      const baseSqm = DISTRICTS_DATA[v.district]?.medianSqm || 2240;
+
+      // Multi-factor ML Valuation Formula
+      let mult = 1.0;
+      if (v.marketType === 'New Build') mult += 0.08;
+      if (v.renovation === 'Renovated') mult += 0.14;
+      if (v.renovation === 'Shell & Core') mult -= 0.07;
+      if (v.nearMetro) mult += 0.07;
+      if (v.hasKupcha) mult += 0.05;
+      if (v.category === 'House/Villa') mult += 0.12;
+      if (v.category === 'Commercial') mult += 0.28;
+      if (v.floor === 1 || v.floor === v.totalFloors) mult -= 0.04;
+
+      const estSqm = Math.round(baseSqm * mult);
+      const estTotal = estSqm * v.area;
+      const lowRange = Math.round(estTotal * 0.96);
+      const highRange = Math.round(estTotal * 1.04);
+      const estRent = Math.round(estTotal * 0.0056);
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Input Parameters -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200/90 p-5 card-shadow space-y-4 text-xs">
+            <div>
+              <h2 class="font-display font-bold text-sm text-slate-900">${en ? 'Configure Property Parameters' : 'Параметры оцениваемого объекта'}</h2>
+              <p class="text-slate-500">${en ? 'Adjust attributes to compute real-time ML market valuation' : 'Измените характеристики для мгновенного расчёта рыночной стоимости'}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Baku District' : 'Район Баку'}</label>
+                <select onchange="state.valForm.district=this.value; renderCurrentScreen()" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-medium">
+                  ${['Sabail', 'Nasimi', 'Narimanov', 'Yasamal', 'Khatai', 'Binagadi'].map(d => `<option value="${d}" ${v.district === d ? 'selected' : ''}>${d}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Property Type' : 'Тип недвижимости'}</label>
+                <select onchange="state.valForm.category=this.value; renderCurrentScreen()" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-medium">
+                  <option value="Apartment" ${v.category === 'Apartment' ? 'selected' : ''}>Apartment</option>
+                  <option value="House/Villa" ${v.category === 'House/Villa' ? 'selected' : ''}>House / Villa</option>
+                  <option value="Commercial" ${v.category === 'Commercial' ? 'selected' : ''}>Commercial</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Building Market' : 'Тип здания'}</label>
+                <select onchange="state.valForm.marketType=this.value; renderCurrentScreen()" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-medium">
+                  <option value="New Build" ${v.marketType === 'New Build' ? 'selected' : ''}>New Build</option>
+                  <option value="Secondary" ${v.marketType === 'Secondary' ? 'selected' : ''}>Secondary</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">${en ? 'Renovation Condition' : 'Состояние ремонта'}</label>
+                <select onchange="state.valForm.renovation=this.value; renderCurrentScreen()" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-medium">
+                  <option value="Renovated" ${v.renovation === 'Renovated' ? 'selected' : ''}>Renovated</option>
+                  <option value="Shell & Core" ${v.renovation === 'Shell & Core' ? 'selected' : ''}>Shell & Core</option>
+                </select>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>${en ? 'Total Area' : 'Общая площадь'}</span>
+                  <span class="text-emerald-700">${v.area} m²</span>
+                </div>
+                <input type="range" min="35" max="350" step="5" value="${v.area}" oninput="state.valForm.area=Number(this.value); renderCurrentScreen()" class="w-full accent-emerald-600" />
+              </div>
+
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>${en ? 'Rooms' : 'Количество комнат'}</span>
+                  <span class="text-emerald-700">${v.rooms}</span>
+                </div>
+                <input type="range" min="1" max="6" step="1" value="${v.rooms}" oninput="state.valForm.rooms=Number(this.value); renderCurrentScreen()" class="w-full accent-emerald-600" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-4 pt-2 border-t border-slate-100">
+              <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-slate-700">
+                <input type="checkbox" ${v.nearMetro ? 'checked' : ''} onchange="state.valForm.nearMetro=this.checked; renderCurrentScreen()" class="accent-emerald-600 rounded" />
+                <span>${en ? 'Walking distance to Metro (< 7 min)' : 'Пешком до метро (< 7 мин)'}</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-slate-700">
+                <input type="checkbox" ${v.hasKupcha ? 'checked' : ''} onchange="state.valForm.hasKupcha=this.checked; renderCurrentScreen()" class="accent-emerald-600 rounded" />
+                <span>${en ? 'Title Deed (Kupcha) Ready' : 'Есть Купчая (Выписка)'}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Valuation Output Card -->
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-xl p-6 shadow-lg flex flex-col justify-between space-y-5">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                ML Valuation Result • R² = 0.94
+              </span>
+              <div class="mt-4">
+                <span class="text-xs text-slate-400 block">${en ? 'Estimated Fair Market Value' : 'Оценочная рыночная стоимость'}</span>
+                <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">${formatPrice(estTotal)}</div>
+                <div class="text-sm font-semibold text-emerald-400 mt-1">${formatSqm(estSqm)}</div>
+              </div>
+
+              <div class="mt-4 p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs space-y-2">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">${en ? '95% Confidence Range:' : 'Доверительный диапазон:'}</span>
+                  <strong class="text-white">${formatPrice(lowRange)} – ${formatPrice(highRange)}</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">${en ? 'Est. Monthly Rent:' : 'Прогноз аренды / мес:'}</span>
+                  <strong class="text-emerald-300">${formatPrice(estRent)}/${en ? 'mo' : 'мес'}</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">${en ? 'District Benchmark:' : 'Медиана района:'}</span>
+                  <span>${formatSqm(baseSqm)}</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="state.searchFilters.district='${v.district}'; navigateTo('search')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
+              ${en ? `Browse Comparable Listings in ${v.district} →` : `Смотреть аналоги в районе ${v.district} →`}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 8: MARKET ANALYTICS
+    // =========================================================================
+    function toggleAnalyticsDistrict(d) {
+      const idx = state.analyticsDistricts.indexOf(d);
+      if (idx > -1) {
+        if (state.analyticsDistricts.length > 1) state.analyticsDistricts.splice(idx, 1);
+      } else {
+        state.analyticsDistricts.push(d);
+      }
+      renderCurrentScreen();
+    }
+
+    function renderAnalyticsScreen() {
+      const en = state.lang === 'en';
+      const allD = ['Sabail', 'Nasimi', 'Narimanov', 'Yasamal', 'Khatai', 'Binagadi'];
+      const selected = state.analyticsDistricts;
+      const sliceCount = state.analyticsRange === '6M' ? 6 : 12;
+      const labels = MONTHS_12.slice(12 - sliceCount);
+
+      const svgW = 620, svgH = 220, padL = 50, padR = 20, padT = 18, padB = 28;
+      const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
+      let vals = [];
+      selected.forEach(d => vals = vals.concat(DISTRICTS_DATA[d].history.slice(12 - sliceCount)));
+      const minV = Math.min(...vals) - 100, maxV = Math.max(...vals) + 100;
+
+      return `
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            ${allD.map(d => {
+              const active = selected.includes(d);
+              return `
+                <button onclick="toggleAnalyticsDistrict('${d}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-2 ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-600 border-slate-200'}">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:${DISTRICTS_DATA[d].color}"></span>
+                  ${d}
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+            ${['6M', '1Y'].map(r => `
+              <button onclick="state.analyticsRange='${r}'; renderCurrentScreen()" class="px-3 py-1 rounded-md ${state.analyticsRange === r ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-600'}">${r}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow">
+          <h2 class="font-display font-bold text-sm text-slate-900 mb-1">${en ? 'Historical Price/m² Trajectory by District' : 'Динамика средней цены за м² по районам'}</h2>
+          <p class="text-xs text-slate-500 mb-3">${en ? 'Interactive multi-district comparison across Baku' : 'Сравнение динамики цен в выбранных районах Баку'}</p>
+
+          <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto">
+            ${[0, 0.5, 1].map(t => {
+              const y = padT + plotH * (1 - t);
+              const v = Math.round(minV + (maxV - minV) * t);
+              return `
+                <line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+                <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10">${state.currency === 'AZN' ? '₼' + v : '$' + Math.round(v * AZN_TO_USD)}</text>
+              `;
+            }).join('')}
+            ${labels.map((lbl, i) => {
+              const x = padL + (i / (labels.length - 1)) * plotW;
+              return `<text x="${x}" y="${svgH - 6}" text-anchor="middle" fill="#64748b" font-size="10">${lbl}</text>`;
+            }).join('')}
+            ${selected.map(d => {
+              const s = DISTRICTS_DATA[d].history.slice(12 - sliceCount);
+              const pts = s.map((v, i) => `${padL + (i / (s.length - 1)) * plotW},${padT + plotH - ((v - minV) / (maxV - minV)) * plotH}`).join(' ');
+              return `<polyline fill="none" stroke="${DISTRICTS_DATA[d].color}" stroke-width="2.5" points="${pts}" />`;
+            }).join('')}
+          </svg>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200/90 card-shadow overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500">
+                <tr>
+                  <th class="py-3 px-5">${en ? 'District' : 'Район'}</th>
+                  <th class="py-3 px-4">${en ? 'Median / m²' : 'Медиана / м²'}</th>
+                  <th class="py-3 px-4">${en ? 'Avg / m²' : 'Средняя / м²'}</th>
+                  <th class="py-3 px-4">${en ? 'Active Supply' : 'Предложение'}</th>
+                  <th class="py-3 px-4">${en ? 'YoY Growth' : 'Рост за год'}</th>
+                  <th class="py-3 px-4">${en ? 'Gross Yield' : 'Доходность'}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${allD.map(d => {
+                  const info = DISTRICTS_DATA[d];
+                  return `
+                    <tr>
+                      <td class="py-3 px-5 font-bold text-slate-900">${d}</td>
+                      <td class="py-3 px-4 font-semibold">${formatSqm(info.medianSqm)}</td>
+                      <td class="py-3 px-4 text-slate-600">${formatSqm(info.avgSqm)}</td>
+                      <td class="py-3 px-4">${info.listings.toLocaleString()}</td>
+                      <td class="py-3 px-4 text-emerald-600 font-bold">+${info.yoy}%</td>
+                      <td class="py-3 px-4 font-semibold">${info.yieldPct}%</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 9: DEAL FINDER (VDI)
+    // =========================================================================
+    function renderDealFinderScreen() {
+      const en = state.lang === 'en';
+      const df = state.dealFilters;
+      const deals = LISTINGS
+        .filter(l => l.dealMode === 'buy')
+        .map(item => ({ ...item, metrics: getListingMetrics(item) }))
+        .filter(item => item.metrics.vdi >= df.minVdi)
+        .filter(item => df.district === 'All' || item.district === df.district)
+        .sort((a, b) => b.metrics.vdi - a.metrics.vdi);
+
+      return `
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">VDI ENGINE</span>
+            <h2 class="font-display font-bold text-sm text-slate-900 mt-1">${en ? 'Undervalued Investment Opportunities' : 'Недооценённые инвестиционные объекты'}</h2>
+            <p class="text-slate-500">${en ? 'Sorted by Valuation Discount Index (discount below ML fair value)' : 'Отсортировано по индексу скидки VDI относительно справедливой цены AI'}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <select onchange="state.dealFilters.district=this.value; renderCurrentScreen()" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-semibold">
+              <option value="All">${en ? 'All Districts' : 'Все районы'}</option>
+              ${['Yasamal', 'Narimanov', 'Khatai', 'Nasimi', 'Sabail'].map(d => `<option value="${d}" ${df.district === d ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+            <div>
+              <span class="block font-semibold text-slate-700">${en ? 'Min VDI:' : 'Мин. VDI:'} ${df.minVdi}%</span>
+              <input type="range" min="3" max="15" value="${df.minVdi}" oninput="state.dealFilters.minVdi=Number(this.value); renderCurrentScreen()" class="accent-emerald-600" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${deals.map(item => {
+            const { vdi, grossYield } = item.metrics;
+            const equity = item.estimatedPrice - item.askingPrice;
+            return `
+              <div onclick="openListingDetails('${item.id}')" class="bg-white rounded-xl border border-slate-200/90 hover:border-emerald-500 p-5 card-shadow card-hover cursor-pointer transition-smooth space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded bg-slate-100 font-bold text-xs text-slate-800">${item.district} • ${item.rooms}R • ${item.area} m²</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">-${vdi.toFixed(1)}% VDI</span>
+                </div>
+                <h3 class="font-display font-bold text-base text-slate-900">${getTitle(item)}</h3>
+                <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+                  <div>
+                    <span class="text-slate-400 block text-[10px]">${en ? 'Asking' : 'Цена'}</span>
+                    <strong class="text-sm text-slate-900">${formatPrice(item.askingPrice)}</strong>
+                  </div>
+                  <div>
+                    <span class="text-emerald-700 block text-[10px]">${en ? 'ML Fair Value' : 'AI Оценка'}</span>
+                    <strong class="text-sm text-emerald-700">${formatPrice(item.estimatedPrice)}</strong>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block text-[10px]">${en ? 'Rental Yield' : 'Доходность'}</span>
+                    <strong class="text-sm text-slate-900">${grossYield.toFixed(1)}%</strong>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs pt-1">
+                  <span class="text-slate-600">${en ? 'Instant equity upside:' : 'Выгода ниже рынка:'} <strong class="text-emerald-700">+${formatPrice(equity)}</strong></span>
+                  <span class="font-bold text-emerald-600">${en ? 'Inspect →' : 'Подробнее →'}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 10: FORECASTING
+    // =========================================================================
+    function renderForecastingScreen() {
+      const en = state.lang === 'en';
+      const d = state.forecastDistrict;
+      const period = state.forecastPeriod;
+      const dData = DISTRICTS_DATA[d];
+
+      if (!dData.metrics.reliable) {
+        return `
+          <div class="bg-white rounded-xl border border-amber-200 p-8 text-center max-w-xl mx-auto space-y-3">
+            <i data-lucide="alert-triangle" class="w-10 h-10 text-amber-500 mx-auto"></i>
+            <h3 class="font-display font-bold text-lg text-slate-900">${en ? `Insufficient Historical Data for ${d}` : `Недостаточно данных для района ${d}`}</h3>
+            <p class="text-xs text-slate-600">${en ? 'Select a core Baku district with 12+ months of continuous listing volume.' : 'Выберите один из основных районов Баку с достаточной историей наблюдений.'}</p>
+            <button onclick="state.forecastDistrict='Yasamal'; renderCurrentScreen()" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold">
+              ${en ? 'Switch to Yasamal' : 'Переключить на Ясамал'}
+            </button>
+          </div>
+        `;
+      }
+
+      const hist = dData.history.slice(-6);
+      const fc = dData.forecast[period];
+      const all = [...hist, ...fc];
+      const minV = Math.min(...all) - 60, maxV = Math.max(...all) + 60;
+      const svgW = 640, svgH = 220, padL = 50, padR = 20, padT = 18, padB = 28;
+      const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
+      const totalPts = all.length;
+
+      const getX = i => padL + (i / (totalPts - 1)) * plotW;
+      const getY = v => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+
+      const histPts = hist.map((v, i) => `${getX(i)},${getY(v)}`).join(' ');
+      const fcPts = [`${getX(hist.length - 1)},${getY(hist[hist.length - 1])}`, ...fc.map((v, i) => `${getX(hist.length + i)},${getY(v)}`)].join(' ');
+      const growth = (((fc[fc.length - 1] - hist[hist.length - 1]) / hist[hist.length - 1]) * 100).toFixed(1);
+
+      return `
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div class="flex items-center gap-3">
+            <select onchange="state.forecastDistrict=this.value; renderCurrentScreen()" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-bold">
+              ${['Yasamal', 'Narimanov', 'Khatai', 'Sabail', 'Nasimi', 'Pirallahi'].map(name => `<option value="${name}" ${d === name ? 'selected' : ''}>${name}</option>`).join('')}
+            </select>
+            <div class="inline-flex rounded-lg bg-slate-100 p-1 font-semibold">
+              ${['3', '6', '12'].map(p => `
+                <button onclick="state.forecastPeriod='${p}'; renderCurrentScreen()" class="px-3 py-1 rounded-md ${period === p ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-600'}">${p}M</button>
+              `).join('')}
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">
+            ${en ? 'Projected Appreciation:' : 'Прогноз роста:'} +${growth}% (${formatSqm(fc[fc.length - 1])})
+          </span>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200/90 p-5 card-shadow">
+          <h3 class="font-display font-bold text-sm text-slate-900 mb-3">${d} — ${period}-${en ? 'Month ML Price Projection' : 'месячный ML прогноз цены/м²'}</h3>
+          <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto">
+            ${[0, 0.5, 1].map(t => {
+              const y = padT + plotH * (1 - t);
+              const v = Math.round(minV + (maxV - minV) * t);
+              return `<line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" /><text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10">${state.currency === 'AZN' ? '₼' + v : '$' + Math.round(v * AZN_TO_USD)}</text>`;
+            }).join('')}
+            <polyline fill="none" stroke="#0f172a" stroke-width="2.5" points="${histPts}" />
+            <polyline fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="6,4" points="${fcPts}" />
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // COMPARE PROPERTIES MODAL
+    // =========================================================================
+    function openCompareModal() {
+      const en = state.lang === 'en';
+      const items = LISTINGS.filter(l => state.compareIds.has(l.id));
+      document.getElementById('compare-modal-title').textContent = en ? 'Side-by-Side Property Comparison' : 'Сравнение выбранных объектов';
+      document.getElementById('compare-modal-sub').textContent = en ? 'Compare price, ML fair valuation, VDI %, and rental yield' : 'Сравните цену, AI-оценку, индекс VDI и арендную доходность';
+
+      const body = document.getElementById('compare-modal-body');
+      if (!items.length) {
+        body.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">${en ? 'Click the compare icon on any listing card to add up to 3 properties.' : 'Нажмите на иконку сравнения на карточке объекта (до 3 объектов).'}</p>`;
+      } else {
+        body.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200">
+                  <th class="py-2 pr-4 text-slate-400 font-medium">${en ? 'Metric' : 'Параметр'}</th>
+                  ${items.map(i => `<th class="py-2 px-3 font-display font-bold text-slate-900">${getTitle(i)}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2.5 pr-4 text-slate-500">${en ? 'District' : 'Район'}</td>${items.map(i => `<td class="py-2.5 px-3 font-semibold">${i.district}</td>`).join('')}</tr>
+                <tr><td class="py-2.5 pr-4 text-slate-500">${en ? 'Specs' : 'Параметры'}</td>${items.map(i => `<td class="py-2.5 px-3">${i.rooms}R • ${i.area} m² • ${i.renovation}</td>`).join('')}</tr>
+                <tr><td class="py-2.5 pr-4 text-slate-500">${en ? 'Asking Price' : 'Цена'}</td>${items.map(i => `<td class="py-2.5 px-3 font-bold text-slate-900">${formatPrice(i.askingPrice)}</td>`).join('')}</tr>
+                <tr><td class="py-2.5 pr-4 text-slate-500">${en ? 'ML Fair Value' : 'AI Оценка'}</td>${items.map(i => `<td class="py-2.5 px-3 font-bold text-emerald-700">${formatPrice(i.estimatedPrice)}</td>`).join('')}</tr>
+                <tr><td class="py-2.5 pr-4 text-slate-500">VDI %</td>${items.map(i => `<td class="py-2.5 px-3 font-bold text-emerald-600">-${getListingMetrics(i).vdi.toFixed(1)}%</td>`).join('')}</tr>
+                <tr><td class="py-2.5 pr-4 text-slate-500">${en ? 'Gross Yield' : 'Доходность'}</td>${items.map(i => `<td class="py-2.5 px-3 font-semibold">${getListingMetrics(i).grossYield.toFixed(1)}%</td>`).join('')}</tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('compare-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCompareModal() {
+      const modal = document.getElementById('compare-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // AI AGENT DRAWER (NATURAL LANGUAGE SEARCH & ANALYTICS)
+    // =========================================================================
+    function renderAiDrawerChrome() {
+      const t = I18N[state.lang];
+      document.getElementById('ai-drawer-title').textContent = t.aiDrawerTitle;
+      document.getElementById('ai-drawer-sub').textContent = t.aiDrawerSub;
+      document.getElementById('ai-input').placeholder = t.aiPlaceholder;
+
+      document.getElementById('ai-suggestions').innerHTML = t.aiChips.map(c => `
+        <button onclick="sendAiPrompt('${c.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-emerald-500 text-[11px] font-medium text-slate-700 text-left">
+          ${c}
+        </button>
+      `).join('');
+
+      if (!state.aiHistory.length) {
+        state.aiHistory.push({ role: 'ai', html: t.aiWelcome });
+      }
+      renderAiMessages();
+    }
+
+    function renderAiMessages() {
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML = state.aiHistory.map(m => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${m.role === 'user' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-800 border border-slate-200/70'}">
+            ${m.html}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function toggleAiDrawer(open) {
+      const drawer = document.getElementById('ai-drawer');
+      const backdrop = document.getElementById('ai-drawer-backdrop');
+      if (open) {
+        renderAiDrawerChrome();
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendAiPrompt(text);
+    }
+
+    function sendAiPrompt(promptText) {
+      const en = state.lang === 'en';
+      state.aiHistory.push({ role: 'user', html: promptText });
+
+      const q = promptText.toLowerCase();
+      // Natural-language parser for rooms, budget, metro, and districts
+      const wantsTwoRooms = q.includes('2') || q.includes('two') || q.includes('двух') || q.includes('2-комн');
+      const wantsThreeRooms = q.includes('3') || q.includes('three') || q.includes('трех') || q.includes('трёх');
+      const budgetMatch = q.match(/(\d{2,3})[\s,.]?000/);
+      const maxBudget = budgetMatch ? Number(budgetMatch[1]) * 1000 : null;
+      const wantsMetro = q.includes('metro') || q.includes('метро');
+      const districtMatch = ['sabail', 'nasimi', 'narimanov', 'yasamal', 'khatai'].find(d => q.includes(d) || (d === 'yasamal' && q.includes('ясамал')) || (d === 'sabail' && q.includes('сабаил')) || (d === 'narimanov' && q.includes('нариманов')));
+
+      let matches = LISTINGS.filter(l => l.dealMode === 'buy');
+      if (wantsTwoRooms) matches = matches.filter(l => l.rooms === 2);
+      if (wantsThreeRooms) matches = matches.filter(l => l.rooms === 3);
+      if (maxBudget) matches = matches.filter(l => l.askingPrice <= maxBudget);
+      if (wantsMetro) matches = matches.filter(l => l.nearMetro);
+      if (districtMatch) matches = matches.filter(l => l.district.toLowerCase() === districtMatch);
+
+      let replyHtml = '';
+      if (q.includes('sabail') || q.includes('сабаил')) {
+        replyHtml = en
+          ? `<strong>District Comparison (Sabail vs Narimanov):</strong><br>• <strong>Sabail:</strong> Median ${formatSqm(3150)}, +8.2% YoY growth, 6.1% rental yield.<br>• <strong>Narimanov:</strong> Median ${formatSqm(2490)}, +6.8% YoY growth, 6.7% rental yield.<br>Narimanov offers stronger rental yield and faster liquidity (31 days avg DOM).`
+          : `<strong>Сравнение районов (Сабаил vs Нариманов):</strong><br>• <strong>Сабаил:</strong> Медиана ${formatSqm(3150)}, рост +8.2% за год, доходность 6.1%.<br>• <strong>Нариманов:</strong> Медиана ${formatSqm(2490)}, рост +6.8% за год, доходность 6.7%.<br>Нариманов обеспечивает более высокую арендную доходность и быструю ликвидность.`;
+      } else if (matches.length > 0) {
+        const cards = matches.slice(0, 3).map(m => {
+          const { vdi } = getListingMetrics(m);
+          return `
+            <div onclick="toggleAiDrawer(false); openListingDetails('${m.id}')" class="mt-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-500 cursor-pointer">
+              <div class="font-bold text-slate-900">${getTitle(m)}</div>
+              <div class="text-[11px] text-slate-500">${m.district} • ${m.metro}</div>
+              <div class="flex items-center justify-between mt-1">
+                <strong class="text-emerald-700">${formatPrice(m.askingPrice)}</strong>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px]">-${vdi.toFixed(1)}% VDI</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        replyHtml = (en
+          ? `I found <strong>${matches.length} matching verified properties</strong> in Baku:`
+          : `Я подобрал <strong>${matches.length} подходящих проверенных объекта</strong> в Баку:`) + cards;
+      } else {
+        replyHtml = en
+          ? `No exact match found for those strict constraints. Try raising the budget slightly or explore all deals in <strong>Deal Finder</strong>.`
+          : `Точных совпадений по заданным ограничениям не найдено. Попробуйте немного увеличить бюджет или откройте раздел <strong>Поиск сделок (VDI)</strong>.`;
+      }
+
+      state.aiHistory.push({ role: 'ai', html: replyHtml });
+      renderAiMessages();
+    }
+
+    // =========================================================================
+    // BOOT APPLICATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebar();
+      renderAiDrawerChrome();
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
